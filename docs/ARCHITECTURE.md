@@ -101,7 +101,7 @@ Las declara `definition.go` y las monta `crud` (`router.Operation{Module, Entity
 
 | Entidad | Acciones | Descripción |
 |----|----|----|
-| `business_hours` | `c`, `r`, `u` | Las 7 filas de días de la semana; un día por fila; un día cerrado guarda 00:00–00:00 |
+| `business_hours` | `c`, `r`, `u` | Las 7 filas de días de la semana; un día por fila; un día cerrado conserva sus horas |
 | `holiday` | `c`, `r`, `d` | Feriados (fecha duplicada → conflicto) |
 | `closure` | `c`, `r`, `d` | Cierres (fecha duplicada → conflicto) |
 | `day_detail` | `r` | `DayDetail` de una fecha (límites + `ClosedBy`); el filtro `{date}` es requerido |

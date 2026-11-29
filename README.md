@@ -40,7 +40,7 @@ Las declara `definition.go` (`Allow` y `Rules`); `crud` las monta. Una operació
 
 | Entidad | Acciones | Regla del módulo |
 |----|----|----|
-| `business_hours` | create, read, update | un día de la semana por fila; `open_min` < `close_min`; un día cerrado guarda 00:00–00:00 |
+| `business_hours` | create, read, update | un día de la semana por fila; abierto exige `open_min` < `close_min`; cerrado conserva las horas cargadas |
 | `holiday` | create, read, delete | una fecha por feriado (repetida → conflicto) |
 | `closure` | create, read, delete | una fecha por cierre (repetida → conflicto) |
 | `day_detail` (lectura) | read con filtro `{date}` | si el establecimiento está abierto esa fecha, entre qué minutos y por qué está cerrado |

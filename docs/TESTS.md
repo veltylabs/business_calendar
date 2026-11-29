@@ -44,7 +44,7 @@
 | [TestBusinessHours_InvalidDay](../tests/crud_test.go) | `DayOfWeek 7` → rechazo sobre `day_of_week` |
 | [TestBusinessHours_UpdateOnlyListedFields](../tests/crud_test.go) | actualizar solo `close_min` deja `open_min` como estaba |
 | [TestBusinessHours_UpdateRejectsOtherFields](../tests/crud_test.go) | actualizar `id` lo rechaza `crud` (campo inmutable) |
-| [TestBusinessHours_CloseDayNormalizesMinutes](../tests/crud_test.go) | cerrar un día (`is_open` falso) deja sus horas en 00:00–00:00, escritas por la regla |
+| [TestBusinessHours_CloseAndReopenKeepsHours](../tests/crud_test.go) | un día cerrado conserva sus horas al cargarlas o al cerrarse, así marcar «Abierto» funciona con guardado automático |
 | [TestHoliday_DuplicateDateRejected](../tests/crud_test.go) | dos feriados en la misma fecha → conflicto |
 | [TestHoliday_NoUpdateOperation](../tests/crud_test.go) | `holiday.update` no existe: «unknown operation» |
 | [TestHoliday_DeleteReopensAndPublishes](../tests/crud_test.go) | crear y borrar un feriado publica dos `EventCalendarChanged`: cerrado y luego abierto |

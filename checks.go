@@ -11,7 +11,12 @@ func normalizeHours(h BusinessHours) (BusinessHours, error) {
 		return h, &model.FieldError{Field: "day_of_week", Err: ErrInvalidDay}
 	}
 	if !h.IsOpen {
-		h.OpenMin, h.CloseMin = "00:00", "00:00"
+		if h.OpenMin == "" {
+			h.OpenMin = "00:00"
+		}
+		if h.CloseMin == "" {
+			h.CloseMin = "00:00"
+		}
 		return h, nil
 	}
 	openMin, openErr := parseClock(h.OpenMin)

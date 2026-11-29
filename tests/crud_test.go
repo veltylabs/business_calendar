@@ -110,18 +110,35 @@ func TestBusinessHours_UpdateRejectsOtherFields(t *testing.T) {
 	}
 }
 
-func TestBusinessHours_CloseDayNormalizesMinutes(t *testing.T) {
+func TestBusinessHours_CloseAndReopenKeepsHours(t *testing.T) {
 	m, _ := newModule(t, nil)
-	if err := createHours(m, &businesscalendar.BusinessHours{DayOfWeek: 3, OpenMin: "08:00", CloseMin: "18:00", IsOpen: true}); err != nil {
+	// Crear cerrado (como hace el guardado automático al escribir primero el día), poner horas y abrir:
+	// las horas no se borran mientras el día está cerrado.
+	if err := createHours(m, &businesscalendar.BusinessHours{DayOfWeek: 3, IsOpen: false}); err != nil {
 		t.Fatal(err)
 	}
-	err := call("u1", nil, m, "business_hours", model.Update,
-		&crud.UpdateArgs{IDs: []string{"id-1"}, Fields: []string{"is_open"}, Record: &businesscalendar.BusinessHours{IsOpen: false}}, nil)
-	if err != nil {
+	if err := call("u1", nil, m, "business_hours", model.Update,
+		&crud.UpdateArgs{IDs: []string{"id-1"}, Fields: []string{"open_min"}, Record: &businesscalendar.BusinessHours{OpenMin: "08:00"}}, nil); err != nil {
 		t.Fatal(err)
 	}
-	if row := readHours(t, m, "id-1"); row.IsOpen || row.OpenMin != "00:00" || row.CloseMin != "00:00" {
-		t.Errorf("a closed day stores 00:00–00:00, got open=%v %q–%q", row.IsOpen, row.OpenMin, row.CloseMin)
+	if err := call("u1", nil, m, "business_hours", model.Update,
+		&crud.UpdateArgs{IDs: []string{"id-1"}, Fields: []string{"close_min"}, Record: &businesscalendar.BusinessHours{CloseMin: "18:00"}}, nil); err != nil {
+		t.Fatal(err)
+	}
+	if err := call("u1", nil, m, "business_hours", model.Update,
+		&crud.UpdateArgs{IDs: []string{"id-1"}, Fields: []string{"is_open"}, Record: &businesscalendar.BusinessHours{IsOpen: true}}, nil); err != nil {
+		t.Fatalf("abrir un día con horas ya cargadas debe funcionar: %v", err)
+	}
+	if row := readHours(t, m, "id-1"); !row.IsOpen || row.OpenMin != "08:00" || row.CloseMin != "18:00" {
+		t.Fatalf("got open=%v %q–%q, want open=true 08:00–18:00", row.IsOpen, row.OpenMin, row.CloseMin)
+	}
+	// Cerrar conserva las horas para poder reabrir con un clic.
+	if err := call("u1", nil, m, "business_hours", model.Update,
+		&crud.UpdateArgs{IDs: []string{"id-1"}, Fields: []string{"is_open"}, Record: &businesscalendar.BusinessHours{IsOpen: false}}, nil); err != nil {
+		t.Fatal(err)
+	}
+	if row := readHours(t, m, "id-1"); row.IsOpen || row.OpenMin != "08:00" || row.CloseMin != "18:00" {
+		t.Errorf("cerrar un día conserva sus horas, got open=%v %q–%q", row.IsOpen, row.OpenMin, row.CloseMin)
 	}
 }
 

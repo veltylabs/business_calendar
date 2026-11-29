@@ -24,11 +24,11 @@ func TestAdminDefinesWeeklyBusinessHours(t *testing.T) {
 	if !rows[1].IsOpen || rows[1].OpenMin != "08:00" || rows[1].CloseMin != "18:00" {
 		t.Errorf("Monday incorrect: %+v", rows[1])
 	}
-	// Closed weekend days normalize their minutes to 0.
-	if rows[0].IsOpen || rows[0].OpenMin != "00:00" || rows[0].CloseMin != "00:00" {
+	// Closed weekend days stay closed while preserving their configured hours.
+	if rows[0].IsOpen || rows[0].OpenMin != "08:00" || rows[0].CloseMin != "18:00" {
 		t.Errorf("Sunday incorrect: %+v", rows[0])
 	}
-	if rows[6].IsOpen || rows[6].OpenMin != "00:00" || rows[6].CloseMin != "00:00" {
+	if rows[6].IsOpen || rows[6].OpenMin != "08:00" || rows[6].CloseMin != "18:00" {
 		t.Errorf("Saturday incorrect: %+v", rows[6])
 	}
 }
