@@ -16,6 +16,14 @@ func firstRow(tx crud.Tx, newRow func() model.Model, conds ...storage.Condition)
 	return first, first != nil, err
 }
 
+func allRows(tx crud.Tx, newRow func() model.Model, conds ...storage.Condition) ([]model.Model, error) {
+	var out []model.Model
+	err := tx.ReadAll(newRow, crud.Query{Conditions: conds, Limit: crud.MaxPage}, func(r model.Model) {
+		out = append(out, r)
+	})
+	return out, err
+}
+
 func readByID(tx crud.Tx, newRow func() model.Model, conds []storage.Condition, after string, limit int64, add func(model.Model) string) error {
 	for {
 		pageLimit := int64(crud.MaxPage)

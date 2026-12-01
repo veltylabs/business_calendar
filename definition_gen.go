@@ -298,6 +298,192 @@ func (m *DayStatus) Validate(action byte) error {
 	return model.ValidateFields(action, m)
 }
 
+type HolidaySync struct {
+	Year int64
+	Added int64
+	Fallback bool
+}
+
+func (m *HolidaySync) ModelName() string { return "holiday_sync" }
+
+func (m *HolidaySync) Wire() bool { return true }
+
+func (m *HolidaySync) Schema() []model.Field { return HolidaySyncModel.Fields }
+
+func (m *HolidaySync) Pointers() []any { return []any{&m.Year, &m.Added, &m.Fallback} }
+
+func (m *HolidaySync) IsNil() bool { return m == nil }
+
+func (m *HolidaySync) EncodeFields(w model.FieldWriter) {
+	if m.Year != 0 { w.Int("year", m.Year) }
+	if m.Added != 0 { w.Int("added", m.Added) }
+	if m.Fallback { w.Bool("fallback", m.Fallback) }
+}
+
+func (m *HolidaySync) DecodeFields(r model.FieldReader) {
+	if v, ok := r.Int("year"); ok { m.Year = v }
+	if v, ok := r.Int("added"); ok { m.Added = v }
+	if v, ok := r.Bool("fallback"); ok { m.Fallback = v }
+}
+
+type HolidaySyncList []*HolidaySync
+
+func (s *HolidaySyncList) Len() int             { return len(*s) }
+func (s *HolidaySyncList) At(i int) model.Fielder { return (*s)[i] }
+func (s *HolidaySyncList) Append() model.Fielder  { v := &HolidaySync{}; *s = append(*s, v); return v }
+func (s *HolidaySyncList) IsNil() bool          { return s == nil }
+func (s *HolidaySyncList) EncodeFields(_ model.FieldWriter) {}
+func (s *HolidaySyncList) DecodeFields(_ model.FieldReader) {}
+
+func (m *HolidaySync) Validate(action byte) error {
+	return model.ValidateFields(action, m)
+}
+
+type HolidaySyncConfig struct {
+	Id string
+	Enabled bool
+	Interval string
+	SyncDay int64
+	SyncMonths string
+	LastSyncAt int64
+	UpdatedAt time.Nano
+}
+
+func (m *HolidaySyncConfig) ModelName() string { return "holiday_sync_config" }
+
+func (m *HolidaySyncConfig) Schema() []model.Field { return HolidaySyncConfigModel.Fields }
+
+func (m *HolidaySyncConfig) Pointers() []any { return []any{&m.Id, &m.Enabled, &m.Interval, &m.SyncDay, &m.SyncMonths, &m.LastSyncAt, (*int64)(&m.UpdatedAt)} }
+
+func (m *HolidaySyncConfig) IsNil() bool { return m == nil }
+
+func (m *HolidaySyncConfig) EncodeFields(w model.FieldWriter) {
+	if m.Id != "" { w.String("id", m.Id) }
+	w.Bool("enabled", m.Enabled)
+	w.String("interval", m.Interval)
+	w.Int("sync_day", m.SyncDay)
+	if m.SyncMonths != "" { w.String("sync_months", m.SyncMonths) }
+	if m.LastSyncAt != 0 { w.Int("last_sync_at", m.LastSyncAt) }
+	w.Int("updated_at", int64(m.UpdatedAt))
+}
+
+func (m *HolidaySyncConfig) DecodeFields(r model.FieldReader) {
+	if v, ok := r.String("id"); ok { m.Id = v }
+	if v, ok := r.Bool("enabled"); ok { m.Enabled = v }
+	if v, ok := r.String("interval"); ok { m.Interval = v }
+	if v, ok := r.Int("sync_day"); ok { m.SyncDay = v }
+	if v, ok := r.String("sync_months"); ok { m.SyncMonths = v }
+	if v, ok := r.Int("last_sync_at"); ok { m.LastSyncAt = v }
+	if v, ok := r.Int("updated_at"); ok { m.UpdatedAt = time.Nano(v) }
+}
+
+type HolidaySyncConfigList []*HolidaySyncConfig
+
+func (s *HolidaySyncConfigList) Len() int             { return len(*s) }
+func (s *HolidaySyncConfigList) At(i int) model.Fielder { return (*s)[i] }
+func (s *HolidaySyncConfigList) Append() model.Fielder  { v := &HolidaySyncConfig{}; *s = append(*s, v); return v }
+func (s *HolidaySyncConfigList) IsNil() bool          { return s == nil }
+func (s *HolidaySyncConfigList) EncodeFields(_ model.FieldWriter) {}
+func (s *HolidaySyncConfigList) DecodeFields(_ model.FieldReader) {}
+
+func (m *HolidaySyncConfig) Validate(action byte) error {
+	return model.ValidateFields(action, m)
+}
+
+func (*HolidaySyncConfig) Allow() model.Action     { return HolidaySyncConfigModel.Allow }
+func (*HolidaySyncConfigList) Allow() model.Action { return HolidaySyncConfigModel.Allow }
+
+var HolidaySyncConfig_ = struct {
+	Id string
+	Enabled string
+	Interval string
+	SyncDay string
+	SyncMonths string
+	LastSyncAt string
+	UpdatedAt string
+}{
+	Id: "id",
+	Enabled: "enabled",
+	Interval: "interval",
+	SyncDay: "sync_day",
+	SyncMonths: "sync_months",
+	LastSyncAt: "last_sync_at",
+	UpdatedAt: "updated_at",
+}
+
+func ReadOneHolidaySyncConfig(qb *orm.QB, model *HolidaySyncConfig) (*HolidaySyncConfig, error) {
+	err := qb.ReadOne()
+	if err != nil {
+		return nil, err
+	}
+	return model, nil
+}
+
+func ReadAllHolidaySyncConfig(qb *orm.QB) (HolidaySyncConfigList, error) {
+	var results HolidaySyncConfigList
+	err := qb.ReadAll(
+		func() model.Model { return &HolidaySyncConfig{} },
+		func(m model.Model) { results = append(results, m.(*HolidaySyncConfig)) },
+	)
+	return results, err
+}
+
+type HolidaySyncAdvice struct {
+	HasSource bool
+	Configured bool
+	ConfigId string
+	Enabled bool
+	Interval string
+	SyncDay int64
+	SyncMonths string
+	Reason string
+}
+
+func (m *HolidaySyncAdvice) ModelName() string { return "holiday_sync_advice" }
+
+func (m *HolidaySyncAdvice) Wire() bool { return true }
+
+func (m *HolidaySyncAdvice) Schema() []model.Field { return HolidaySyncAdviceModel.Fields }
+
+func (m *HolidaySyncAdvice) Pointers() []any { return []any{&m.HasSource, &m.Configured, &m.ConfigId, &m.Enabled, &m.Interval, &m.SyncDay, &m.SyncMonths, &m.Reason} }
+
+func (m *HolidaySyncAdvice) IsNil() bool { return m == nil }
+
+func (m *HolidaySyncAdvice) EncodeFields(w model.FieldWriter) {
+	if m.HasSource { w.Bool("has_source", m.HasSource) }
+	if m.Configured { w.Bool("configured", m.Configured) }
+	if m.ConfigId != "" { w.String("config_id", m.ConfigId) }
+	if m.Enabled { w.Bool("enabled", m.Enabled) }
+	if m.Interval != "" { w.String("interval", m.Interval) }
+	if m.SyncDay != 0 { w.Int("sync_day", m.SyncDay) }
+	if m.SyncMonths != "" { w.String("sync_months", m.SyncMonths) }
+	if m.Reason != "" { w.String("reason", m.Reason) }
+}
+
+func (m *HolidaySyncAdvice) DecodeFields(r model.FieldReader) {
+	if v, ok := r.Bool("has_source"); ok { m.HasSource = v }
+	if v, ok := r.Bool("configured"); ok { m.Configured = v }
+	if v, ok := r.String("config_id"); ok { m.ConfigId = v }
+	if v, ok := r.Bool("enabled"); ok { m.Enabled = v }
+	if v, ok := r.String("interval"); ok { m.Interval = v }
+	if v, ok := r.Int("sync_day"); ok { m.SyncDay = v }
+	if v, ok := r.String("sync_months"); ok { m.SyncMonths = v }
+	if v, ok := r.String("reason"); ok { m.Reason = v }
+}
+
+type HolidaySyncAdviceList []*HolidaySyncAdvice
+
+func (s *HolidaySyncAdviceList) Len() int             { return len(*s) }
+func (s *HolidaySyncAdviceList) At(i int) model.Fielder { return (*s)[i] }
+func (s *HolidaySyncAdviceList) Append() model.Fielder  { v := &HolidaySyncAdvice{}; *s = append(*s, v); return v }
+func (s *HolidaySyncAdviceList) IsNil() bool          { return s == nil }
+func (s *HolidaySyncAdviceList) EncodeFields(_ model.FieldWriter) {}
+func (s *HolidaySyncAdviceList) DecodeFields(_ model.FieldReader) {}
+
+func (m *HolidaySyncAdvice) Validate(action byte) error {
+	return model.ValidateFields(action, m)
+}
+
 // ModelName is the module identity: Definition.Name.
 const ModelName = "business_calendar"
 
@@ -319,6 +505,9 @@ func (m *Module) MountOperations(reg crud.Registry) {
 		},
 		Update: func(a crud.CurrentUser, tx crud.Tx, old, next model.Model, fields []string) (crud.RuleAnswer, error) {
 			return next.(*BusinessHours).Update(a, tx, old.(*BusinessHours), fields, m)
+		},
+		Delete: func(a crud.CurrentUser, tx crud.Tx, rec model.Model) (crud.RuleAnswer, error) {
+			return rec.(*BusinessHours).Delete(a, tx, m)
 		},
 	})
 	reg.AddStoredEntity(crud.StoredEntity{
@@ -349,5 +538,18 @@ func (m *Module) MountOperations(reg crud.Registry) {
 	})
 	reg.AddReadOnlyEntity(&DayStatus{}, func() model.Model { return &DayStatus{} }, func(a crud.CurrentUser, args crud.ReadArgs, filter model.Model) (model.ModelSlice, error) {
 		return (&DayStatus{}).Read(a, filter.(*DayStatus), args, m)
+	})
+	reg.AddReadOnlyEntity(&HolidaySync{}, func() model.Model { return &HolidaySync{} }, func(a crud.CurrentUser, args crud.ReadArgs, filter model.Model) (model.ModelSlice, error) {
+		return (&HolidaySync{}).Read(a, filter.(*HolidaySync), args, m)
+	})
+	reg.AddStoredEntity(crud.StoredEntity{
+		Model: &HolidaySyncConfig{},
+		NewList: func() model.ModelSlice { return &HolidaySyncConfigList{} },
+		Store: m.StoreHolidaySyncConfig(),
+		Rules: HolidaySyncConfigModel.Rules,
+		MFA: HolidaySyncConfigModel.MFA,
+	})
+	reg.AddReadOnlyEntity(&HolidaySyncAdvice{}, func() model.Model { return &HolidaySyncAdvice{} }, func(a crud.CurrentUser, args crud.ReadArgs, filter model.Model) (model.ModelSlice, error) {
+		return (&HolidaySyncAdvice{}).Read(a, filter.(*HolidaySyncAdvice), args, m)
 	})
 }

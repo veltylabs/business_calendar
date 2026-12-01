@@ -54,3 +54,6 @@
 | [TestMount_MatchesDefinition](../tests/crud_test.go) | `crud.Mount` acepta la definición del módulo |
 | [TestCreate_PublishesChange](../tests/crud_test.go) | crear un feriado publica un `*crud.Change` al publicador del loopback |
 | [TestDemo_Valid](../tests/demo_test.go) | `seed.Demo()` es válida y trae al menos una pantalla (destino wasm) |
+| [TestHolidaySync_UsesInjectedSource](../tests/sync_test.go) | `SyncYear` importa feriados desde `HolidaySource` inyectada de forma idempotente (D7) |
+| [TestHolidaySync_FallsBackToPreviousYearOnError](../tests/sync_test.go) | si `HolidaySource` falla, `SyncYear` copia el año anterior y devuelve `fallback=true` (D7) |
+| [TestHolidaySync_IsSyncDueCatchUp](../tests/sync_test.go) | si el servidor estuvo apagado el día programado, `IsSyncDue` detecta el atraso al arrancar (D10) |

@@ -60,7 +60,7 @@ func (r *recordingCompiler) CompileDDL(s ddl.Stmt, _ model.Model) (string, []any
 
 // migrationModels are this repo's tables in foreign-key order: the order Migrate uses.
 func migrationModels() []model.Model {
-	return []model.Model{&businesscalendar.BusinessHours{}, &businesscalendar.Holiday{}, &businesscalendar.Closure{}}
+	return []model.Model{&businesscalendar.BusinessHours{}, &businesscalendar.Holiday{}, &businesscalendar.Closure{}, &businesscalendar.HolidaySyncConfig{}}
 }
 
 func columnsOf(m model.Model) []string {

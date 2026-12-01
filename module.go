@@ -13,21 +13,24 @@ import (
 type Deps struct {
 	IDs       model.IDGenerator
 	Publisher events.Publisher
+	Holidays  HolidaySource // opcional: fuente externa de feriados por país (D7)
 }
 
 type Module struct {
-	db    *orm.DB
-	store crud.Store
-	ids   model.IDGenerator
-	pub   events.Publisher
+	db       *orm.DB
+	store    crud.Store
+	ids      model.IDGenerator
+	pub      events.Publisher
+	holidays HolidaySource
 }
 
 func New(db *orm.DB, deps Deps) (*Module, error) {
 	if deps.IDs == nil {
 		return nil, fmt.Err("business_calendar: Deps.IDs is required")
 	}
-	m := &Module{db: db, ids: deps.IDs, pub: deps.Publisher}
+	m := &Module{db: db, ids: deps.IDs, pub: deps.Publisher, holidays: deps.Holidays}
 	m.store = orm.GlobalStore(db, m.ids)
+	m.startAutoSync()
 	return m, nil
 }
 

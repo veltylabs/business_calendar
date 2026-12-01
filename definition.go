@@ -8,11 +8,11 @@ import (
 
 var BusinessHoursModel = model.Definition{
 	Name: "business_hours",
-	Allow: model.Create | model.Read | model.Update,
-	Rules: model.Rules{Create: model.AddMyBusinessRule, Read: model.HaveNoBusinessRule, Update: model.AddMyBusinessRule},
+	Allow: model.Create | model.Read | model.Update | model.Delete,
+	Rules: model.Rules{Create: model.AddMyBusinessRule, Read: model.HaveNoBusinessRule, Update: model.AddMyBusinessRule, Delete: model.AddMyBusinessRule},
 	Fields: model.Fields{
 		{Name: "id", Type: model.Text(), OmitEmpty: true, ServerOnly: true, DB: &model.FieldDB{PK: true}},
-		{Name: "day_of_week", Type: input.Number(), Label: "Day of week", DB: &model.FieldDB{Unique: true}},
+		{Name: "day_of_week", Type: input.Number(), Label: "Day of week"},
 		{Name: "open_min", Type: input.Hour(), Label: "Opens at", OmitEmpty: true},
 		{Name: "close_min", Type: input.Hour(), Label: "Closes at", OmitEmpty: true},
 		{Name: "is_open", Type: input.Checkbox(), Label: "Open"},
@@ -60,9 +60,53 @@ var DayStatusModel = model.Definition{
 	},
 }
 
+var HolidaySyncModel = model.Definition{
+	Name:  "holiday_sync",
+	Wire:  true,
+	Allow: model.Read,
+	Rules: model.Rules{Read: model.AddMyBusinessRule},
+	Fields: model.Fields{
+		{Name: "year", Type: model.Int(), OmitEmpty: true},
+		{Name: "added", Type: model.Int(), OmitEmpty: true},
+		{Name: "fallback", Type: model.Bool(), OmitEmpty: true},
+	},
+}
+
+var HolidaySyncConfigModel = model.Definition{
+	Name:  "holiday_sync_config",
+	Allow: model.Create | model.Read | model.Update,
+	Rules: model.Rules{Create: model.HaveNoBusinessRule, Read: model.HaveNoBusinessRule, Update: model.HaveNoBusinessRule},
+	Fields: model.Fields{
+		{Name: "id", Type: model.Text(), OmitEmpty: true, ServerOnly: true, DB: &model.FieldDB{PK: true}},
+		{Name: "enabled", Type: input.Checkbox(), Label: "Enabled"},
+		{Name: "interval", Type: input.Text(), Label: "Frequency", NotNull: true}, // monthly | weekly | yearly
+		{Name: "sync_day", Type: input.Number(), Label: "Day of month", NotNull: true},
+		{Name: "sync_months", Type: input.Text(), Label: "Next-year months", OmitEmpty: true}, // e.g. "11,12"
+		{Name: "last_sync_at", Type: model.Int(), OmitEmpty: true, ServerOnly: true},
+		{Name: "updated_at", Type: model.NanoTime(), NotNull: true, ServerOnly: true},
+	},
+}
+
+var HolidaySyncAdviceModel = model.Definition{
+	Name:  "holiday_sync_advice",
+	Wire:  true,
+	Allow: model.Read,
+	Rules: model.Rules{Read: model.AddMyBusinessRule},
+	Fields: model.Fields{
+		{Name: "has_source", Type: model.Bool(), OmitEmpty: true},
+		{Name: "configured", Type: model.Bool(), OmitEmpty: true},
+		{Name: "config_id", Type: model.Text(), OmitEmpty: true},
+		{Name: "enabled", Type: model.Bool(), OmitEmpty: true},
+		{Name: "interval", Type: model.Text(), OmitEmpty: true},
+		{Name: "sync_day", Type: model.Int(), OmitEmpty: true},
+		{Name: "sync_months", Type: model.Text(), OmitEmpty: true},
+		{Name: "reason", Type: model.Text(), OmitEmpty: true},
+	},
+}
+
 var Definition = model.ModuleDefinition{
-	Name: "business_calendar",
-	Entities: []model.Definition{BusinessHoursModel, HolidayModel, ClosureModel, DayStatusModel},
+	Name:     "business_calendar",
+	Entities: []model.Definition{BusinessHoursModel, HolidayModel, ClosureModel, DayStatusModel, HolidaySyncModel, HolidaySyncConfigModel, HolidaySyncAdviceModel},
 }
 
 const (

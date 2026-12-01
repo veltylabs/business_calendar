@@ -31,5 +31,6 @@ func Migrate(conn ddl.Execer, ddlCompiler ddl.Compiler) error {
 		&businesscalendar.BusinessHours{},
 		&businesscalendar.Holiday{},
 		&businesscalendar.Closure{},
+		&businesscalendar.HolidaySyncConfig{},
 	)
 }

@@ -55,15 +55,17 @@ func TestBusinessHours_SundayAndClosedAreAllowed(t *testing.T) {
 }
 
 func TestBusinessHours_OneRowPerDay(t *testing.T) {
+	// D4: un día puede tener múltiples tramos (ej. mañana 09:00–13:00 y tarde 14:00–18:00).
 	m, _ := newModule(t, nil)
-	rec := func() *businesscalendar.BusinessHours {
-		return &businesscalendar.BusinessHours{DayOfWeek: 1, OpenMin: "08:00", CloseMin: "18:00", IsOpen: true}
-	}
-	if err := createHours(m, rec()); err != nil {
+	if err := createHours(m, &businesscalendar.BusinessHours{DayOfWeek: 1, OpenMin: "09:00", CloseMin: "13:00", IsOpen: true}); err != nil {
 		t.Fatal(err)
 	}
-	if err := createHours(m, rec()); model.KindOf(err) != model.ErrorConflict {
-		t.Errorf("the second row of the same day: got %v, want a conflict", err)
+	if err := createHours(m, &businesscalendar.BusinessHours{DayOfWeek: 1, OpenMin: "14:00", CloseMin: "18:00", IsOpen: true}); err != nil {
+		t.Fatalf("second band on same day (split shift) must succeed, got %v", err)
+	}
+	lim, err := m.WeekdayLimits(1)
+	if err != nil || !lim.Open || lim.OpenMin != 9*60 || lim.CloseMin != 18*60 {
+		t.Fatalf("expected combined weekday bounds 09:00-18:00, got %+v err=%v", lim, err)
 	}
 }
 

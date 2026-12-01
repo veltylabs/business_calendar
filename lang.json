@@ -1,35 +1,604 @@
 {
-  "languages": ["es", "zh", "hi", "ar", "pt", "fr", "de", "ru"],
+  "languages": [
+    "es",
+    "zh",
+    "hi",
+    "ar",
+    "pt",
+    "fr",
+    "de",
+    "ru"
+  ],
   "keys": {
-    "Business calendar: opening hours, official holidays and scheduled closures.": ["Calendario institucional: horarios de apertura, feriados oficiales y cierres programados.", "商务日历：营业时间、法定假日和计划停业时间。", "व्यापार कैलेंडर: खुलने का समय, आधिकारिक छुट्टियां और निर्धारित बंद।", "تقويم الأعمال: ساعات العمل، العطلات الرسمية والإغلاقات المجدولة.", "Calendário corporativo: horário de funcionamento, feriados oficiais e fechamentos programados.", "Calendrier d'entreprise : heures d'ouverture, jours fériés officiels et fermetures prévues.", "Geschäftskalender: Öffnungszeiten, offizielle Feiertage und geplante Schließungen.", "Бизнес-календарь: часы работы, официальные праздники и запланированные закрытия."],
-    "Business hours": ["Horarios de atención", "营业时间", "व्यापार के घंटे", "ساعات العمل", "Horário de funcionamento", "Heures d'ouverture", "Öffnungszeiten", "Часы работы"],
-    "Cierres": ["Cierres", "", "", "", "", "", "", ""],
-    "Closed": ["Cerrado", "关闭", "बंद", "مغلق", "Fechado", "Fermé", "Geschlossen", "Закрыто"],
-    "Closes at": ["Cierra a las", "关闭于", "पर बंद होता है", "يغلق في", "Fecha às", "Ferme à", "Schließt um", "Закрывается в"],
-    "Closures": ["Cierres", "停业", "बंद", "إغلاقات", "Fechamentos", "Fermetures", "Schließungen", "Закрытия"],
-    "Date": ["Fecha", "日期", "तारीख", "تاريخ", "Data", "Date", "Datum", "Дата"],
-    "Day of week": ["Día de la semana", "星期", "सप्ताह का दिन", "يوم الأسبوع", "Dia da semana", "Jour de la semaine", "Wochentag", "День недели"],
-    "Feriados": ["Feriados", "", "", "", "", "", "", ""],
-    "Holidays": ["Feriados", "假日", "छुट्टियाँ", "عطلات", "Feriados", "Jours fériés", "Feiertage", "Праздники"],
-    "Horario": ["Horario", "", "", "", "", "", "", ""],
-    "Notes": ["Notas", "备注", "टिप्पणियाँ", "ملاحظات", "Notas", "Notes", "Notizen", "Заметки"],
-    "Open": ["Abierto", "开放", "खुला", "مفتوح", "Aberto", "Ouvert", "Offen", "Открыто"],
-    "Opens at": ["Abre a las", "开放于", "पर खुलता है", "يفتح في", "Abre às", "Ouvre à", "Öffnet um", "Открывается в"],
-    "Public and official holidays where the business remains closed.": ["Feriados públicos y oficiales donde el negocio permanece cerrado.", "企业歇业的公共和法定假日。", "सार्वजनिक और आधिकारिक छुट्टियाँ जहाँ व्यवसाय बंद रहता है।", "العطلات العامة والرسمية حيث يظل العمل مغلقًا.", "Feriados públicos e oficiais onde a empresa permanece fechada.", "Jours fériés publics et officiels où l'entreprise reste fermée.", "Öffentliche und offizielle Feiertage, an denen das Geschäft geschlossen bleibt.", "Государственные и официальные праздники, когда предприятие остается закрытым."],
-    "Regular weekly business hours and schedule by day of week.": ["Horario comercial semanal regular y cronograma por día de la semana.", "常规每周营业时间和按天安排的时间表。", "नियमित साप्ताहिक व्यावसायिक घंटे और सप्ताह के दिन के अनुसार कार्यक्रम।", "ساعات العمل الأسبوعية العادية والجدول الزمني حسب يوم الأسبوع.", "Horário comercial semanal regular e cronograma por dia da semana.", "Heures d'ouverture hebdomadaires régulières et calendrier par jour de la semaine.", "Reguläre wöchentliche Geschäftszeiten und Zeitplan nach Wochentag.", "Регулярные еженедельные рабочие часы и график по дням недели."],
-    "Special scheduled closures and extraordinary non-working days.": ["Cierres especiales programados y días no laborables extraordinarios.", "特别计划停业和额外的非工作日。", "विशेष निर्धारित बंद और असाधारण गैर-कार्य दिवस।", "الإغلاقات المجدولة الخاصة والأيام غير العملية الاستثنائية.", "Fechamentos programados especiais e dias não úteis extraordinários.", "Fermetures spéciales prévues et jours non ouvrables extraordinaires.", "Spezielle geplante Schließungen und außerordentliche arbeitsfreie Tage.", "Специальные запланированные закрытия и внеочередные нерабочие дни."],
-    "business_calendar: Deps.IDs is required": ["business_calendar: Deps.IDs es requerido", "business_calendar: Deps.IDs is required", "business_calendar: Deps.IDs is required", "business_calendar: Deps.IDs is required", "business_calendar: Deps.IDs is required", "business_calendar: Deps.IDs is required", "business_calendar: Deps.IDs is required", "business_calendar: Deps.IDs is required"],
-    "business_calendar: a record already exists for that date": ["business_calendar: ya existe un registro para esa fecha", "", "", "", "", "", "", ""],
-    "business_calendar: cannot read the request": ["business_calendar: no se puede leer la solicitud", "", "", "", "", "", "", ""],
-    "business_calendar: date is required": ["business_calendar: la fecha es obligatoria", "", "", "", "", "", "", ""],
-    "business_calendar: day_of_week must be 0..6": ["business_calendar: el día de la semana debe estar entre 0 y 6", "", "", "", "", "", "", ""],
-    "business_calendar: days must be zero or more": ["business_calendar: los días deben ser cero o más", "", "", "", "", "", "", ""],
-    "business_calendar: minutes must be 0..1439 and open_min \u003c close_min": ["business_calendar: los minutos deben estar entre 0 y 1439 y apertura menor que cierre", "", "", "", "", "", "", ""],
-    "business_calendar: record not found": ["business_calendar: registro no encontrado", "", "", "", "", "", "", ""],
-    "business_calendar: that field cannot be changed": ["business_calendar: ese campo no se puede cambiar", "", "", "", "", "", "", ""],
-    "close min": ["minuto de cierre", "关闭分钟", "बंद मिनट", "دقيقة الإغلاق", "minuto de fechamento", "minute de fermeture", "Schließminute", "минута закрытия"],
-    "internal error": ["error interno", "内部错误", "आंतरिक त्रुटि", "خطأ داخلي", "erro interno", "erreur interne", "interner Fehler", "внутренняя ошибка"],
-    "is open": ["está abierto", "是否开放", "खुला है", "مفتوح", "está aberto", "est ouvert", "ist offen", "открыто"],
-    "open min": ["minuto de apertura", "开放分钟", "खुला मिनट", "دقيقة الفتح", "minuto de abertura", "minute d'ouverture", "Öffnungsminute", "минута открытия"]
+    "Business calendar: opening hours, official holidays and scheduled closures.": [
+      "Calendario institucional: horarios de apertura, feriados oficiales y cierres programados.",
+      "商务日历：营业时间、法定假日和计划停业时间。",
+      "व्यापार कैलेंडर: खुलने का समय, आधिकारिक छुट्टियां और निर्धारित बंद।",
+      "تقويم الأعمال: ساعات العمل، العطلات الرسمية والإغلاقات المجدولة.",
+      "Calendário corporativo: horário de funcionamento, feriados oficiais e fechamentos programados.",
+      "Calendrier d'entreprise : heures d'ouverture, jours fériés officiels et fermetures prévues.",
+      "Geschäftskalender: Öffnungszeiten, offizielle Feiertage und geplante Schließungen.",
+      "Бизнес-календарь: часы работы, официальные праздники и запланированные закрытия."
+    ],
+    "Business hours": [
+      "Horarios de atención",
+      "营业时间",
+      "व्यापार के घंटे",
+      "ساعات العمل",
+      "Horário de funcionamento",
+      "Heures d'ouverture",
+      "Öffnungszeiten",
+      "Часы работы"
+    ],
+    "Cierres": [
+      "Cierres",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "Closed": [
+      "Cerrado",
+      "关闭",
+      "बंद",
+      "مغلق",
+      "Fechado",
+      "Fermé",
+      "Geschlossen",
+      "Закрыто"
+    ],
+    "Closes at": [
+      "Cierra a las",
+      "关闭于",
+      "पर बंद होता है",
+      "يغلق في",
+      "Fecha às",
+      "Ferme à",
+      "Schließt um",
+      "Закрывается в"
+    ],
+    "Closures": [
+      "Cierres",
+      "停业",
+      "बंद",
+      "إغلاقات",
+      "Fechamentos",
+      "Fermetures",
+      "Schließungen",
+      "Закрытия"
+    ],
+    "Date": [
+      "Fecha",
+      "日期",
+      "तारीख",
+      "تاريخ",
+      "Data",
+      "Date",
+      "Datum",
+      "Дата"
+    ],
+    "Day of week": [
+      "Día de la semana",
+      "星期",
+      "सप्ताह का दिन",
+      "يوم الأسبوع",
+      "Dia da semana",
+      "Jour de la semaine",
+      "Wochentag",
+      "День недели"
+    ],
+    "Feriados": [
+      "Feriados",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "Holidays": [
+      "Feriados",
+      "假日",
+      "छुट्टियाँ",
+      "عطلات",
+      "Feriados",
+      "Jours fériés",
+      "Feiertage",
+      "Праздники"
+    ],
+    "Horario": [
+      "Horario",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "Notes": [
+      "Notas",
+      "备注",
+      "टिप्पणियाँ",
+      "ملاحظات",
+      "Notas",
+      "Notes",
+      "Notizen",
+      "Заметки"
+    ],
+    "Open": [
+      "Abierto",
+      "开放",
+      "खुला",
+      "مفتوح",
+      "Aberto",
+      "Ouvert",
+      "Offen",
+      "Открыто"
+    ],
+    "Opens at": [
+      "Abre a las",
+      "开放于",
+      "पर खुलता है",
+      "يفتح في",
+      "Abre às",
+      "Ouvre à",
+      "Öffnet um",
+      "Открывается в"
+    ],
+    "Public and official holidays where the business remains closed.": [
+      "Feriados públicos y oficiales donde el negocio permanece cerrado.",
+      "企业歇业的公共和法定假日。",
+      "सार्वजनिक और आधिकारिक छुट्टियाँ जहाँ व्यवसाय बंद रहता है।",
+      "العطلات العامة والرسمية حيث يظل العمل مغلقًا.",
+      "Feriados públicos e oficiais onde a empresa permanece fechada.",
+      "Jours fériés publics et officiels où l'entreprise reste fermée.",
+      "Öffentliche und offizielle Feiertage, an denen das Geschäft geschlossen bleibt.",
+      "Государственные и официальные праздники, когда предприятие остается закрытым."
+    ],
+    "Regular weekly business hours and schedule by day of week.": [
+      "Horario comercial semanal regular y cronograma por día de la semana.",
+      "常规每周营业时间和按天安排的时间表。",
+      "नियमित साप्ताहिक व्यावसायिक घंटे और सप्ताह के दिन के अनुसार कार्यक्रम।",
+      "ساعات العمل الأسبوعية العادية والجدول الزمني حسب يوم الأسبوع.",
+      "Horário comercial semanal regular e cronograma por dia da semana.",
+      "Heures d'ouverture hebdomadaires régulières et calendrier par jour de la semaine.",
+      "Reguläre wöchentliche Geschäftszeiten und Zeitplan nach Wochentag.",
+      "Регулярные еженедельные рабочие часы и график по дням недели."
+    ],
+    "Special scheduled closures and extraordinary non-working days.": [
+      "Cierres especiales programados y días no laborables extraordinarios.",
+      "特别计划停业和额外的非工作日。",
+      "विशेष निर्धारित बंद और असाधारण गैर-कार्य दिवस।",
+      "الإغلاقات المجدولة الخاصة والأيام غير العملية الاستثنائية.",
+      "Fechamentos programados especiais e dias não úteis extraordinários.",
+      "Fermetures spéciales prévues et jours non ouvrables extraordinaires.",
+      "Spezielle geplante Schließungen und außerordentliche arbeitsfreie Tage.",
+      "Специальные запланированные закрытия и внеочередные нерабочие дни."
+    ],
+    "business_calendar: Deps.IDs is required": [
+      "business_calendar: Deps.IDs es requerido",
+      "business_calendar: Deps.IDs is required",
+      "business_calendar: Deps.IDs is required",
+      "business_calendar: Deps.IDs is required",
+      "business_calendar: Deps.IDs is required",
+      "business_calendar: Deps.IDs is required",
+      "business_calendar: Deps.IDs is required",
+      "business_calendar: Deps.IDs is required"
+    ],
+    "business_calendar: a record already exists for that date": [
+      "business_calendar: ya existe un registro para esa fecha",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "business_calendar: cannot read the request": [
+      "business_calendar: no se puede leer la solicitud",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "business_calendar: date is required": [
+      "business_calendar: la fecha es obligatoria",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "business_calendar: day_of_week must be 0..6": [
+      "business_calendar: el día de la semana debe estar entre 0 y 6",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "business_calendar: days must be zero or more": [
+      "business_calendar: los días deben ser cero o más",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "business_calendar: minutes must be 0..1439 and open_min < close_min": [
+      "business_calendar: los minutos deben estar entre 0 y 1439 y apertura menor que cierre",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "business_calendar: record not found": [
+      "business_calendar: registro no encontrado",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "business_calendar: that field cannot be changed": [
+      "business_calendar: ese campo no se puede cambiar",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "close min": [
+      "minuto de cierre",
+      "关闭分钟",
+      "बंद मिनट",
+      "دقيقة الإغلاق",
+      "minuto de fechamento",
+      "minute de fermeture",
+      "Schließminute",
+      "минута закрытия"
+    ],
+    "internal error": [
+      "error interno",
+      "内部错误",
+      "आंतरिक त्रुटि",
+      "خطأ داخلي",
+      "erro interno",
+      "erreur interne",
+      "interner Fehler",
+      "внутренняя ошибка"
+    ],
+    "is open": [
+      "está abierto",
+      "是否开放",
+      "खुला है",
+      "مفتوح",
+      "está aberto",
+      "est ouvert",
+      "ist offen",
+      "открыто"
+    ],
+    "open min": [
+      "minuto de apertura",
+      "开放分钟",
+      "खुला मिनट",
+      "دقيقة الفتح",
+      "minuto de abertura",
+      "minute d'ouverture",
+      "Öffnungsminute",
+      "минута открытия"
+    ],
+    "Click an empty day to add a schedule band, drag handles to adjust, or tap a band to edit or repeat.": [
+      "Toca un día vacío para agregar un tramo, arrastra los bordes para ajustar, o toca un tramo para editar o repetir.",
+      "点击空白日期添加时段，拖动边缘调整，或点击时段进行编辑或重复。",
+      "समय-सीमा जोड़ने के लिए खाली दिन पर टैप करें, समायोजित करने के लिए किनारे खींचें, या संपादित/दोहराने के लिए बैंड पर टैप करें।",
+      "انقر على يوم فارغ لإضافة فترة، أو اسحب الحواف للتعديل، أو انقر على فترة للتعديل أو التكرار.",
+      "Toque em um dia vazio para adicionar uma faixa, arraste as bordas para ajustar ou toque em uma faixa para editar ou repetir.",
+      "Cliquez sur un jour vide pour ajouter un créneau, faites glisser les bords pour ajuster ou touchez un créneau pour modifier ou répéter.",
+      "Tippen Sie auf einen freien Tag, um einen Zeitraum hinzuzufügen, ziehen Sie die Ränder zum Anpassen oder tippen Sie auf einen Zeitraum zum Bearbeiten.",
+      "Нажмите на пустой день, чтобы добавить интервал, перетащите края для настройки или нажмите на интервал для редактирования."
+    ],
+    "Official holiday": [
+      "Feriado oficial",
+      "法定节假日",
+      "आधिकारिक अवकाश",
+      "عطلة رسمية",
+      "Feriado oficial",
+      "Jour férié officiel",
+      "Gesetzlicher Feiertag",
+      "Официальный праздник"
+    ],
+    "Local closure": [
+      "Cierre del local",
+      "本地停业",
+      "स्थानीय बंदी",
+      "إغلاق محلي",
+      "Fechamento local",
+      "Fermeture locale",
+      "Lokale Schließung",
+      "Локальное закрытие"
+    ],
+    "Holidays and closures": [
+      "Feriados y cierres",
+      "节假日与停业",
+      "अवकाश और बंदी",
+      "العطلات والإغلاقات",
+      "Feriados e fechamentos",
+      "Jours fériés et fermetures",
+      "Feiertage und Schließungen",
+      "Праздники и закрытия"
+    ],
+    "Type": [
+      "Tipo",
+      "类型",
+      "प्रकार",
+      "النوع",
+      "Tipo",
+      "Type",
+      "Typ",
+      "Тип"
+    ],
+    "Sun": [
+      "Dom",
+      "周日",
+      "रवि",
+      "الأحد",
+      "Dom",
+      "Dim",
+      "So",
+      "Вс"
+    ],
+    "Mon": [
+      "Lun",
+      "周一",
+      "सोम",
+      "الإثنين",
+      "Seg",
+      "Lun",
+      "Mo",
+      "Пн"
+    ],
+    "Tue": [
+      "Mar",
+      "周二",
+      "मंगल",
+      "الثلاثاء",
+      "Ter",
+      "Mar",
+      "Di",
+      "Вт"
+    ],
+    "Wed": [
+      "Mié",
+      "周三",
+      "बुध",
+      "الأربعاء",
+      "Qua",
+      "Mer",
+      "Mi",
+      "Ср"
+    ],
+    "Thu": [
+      "Jue",
+      "周四",
+      "गुरु",
+      "الخميس",
+      "Qui",
+      "Jeu",
+      "Do",
+      "Чт"
+    ],
+    "Fri": [
+      "Vie",
+      "周五",
+      "शुक्र",
+      "الجمعة",
+      "Sex",
+      "Ven",
+      "Fr",
+      "Пт"
+    ],
+    "Sat": [
+      "Sáb",
+      "周六",
+      "शनि",
+      "السبت",
+      "Sáb",
+      "Sam",
+      "Sa",
+      "Сб"
+    ],
+    "Tap any day to mark or clear an official holiday or a local closure.": [
+      "Toca cualquier día para marcar o quitar un feriado oficial o un cierre del local.",
+      "点击任意日期以标记或清除法定节假日或本地停业。",
+      "आधिकारिक अवकाश या स्थानीय बंदी चिह्नित करने या हटाने के लिए किसी भी दिन पर टैप करें।",
+      "انقر على أي يوم لتحديد أو إزالة عطلة رسمية أو إغلاق محلي.",
+      "Toque em qualquer dia para marcar ou remover um feriado oficial ou fechamento local.",
+      "Touchez un jour pour marquer ou retirer un jour férié officiel ou une fermeture locale.",
+      "Tippen Sie auf einen beliebigen Tag, um einen gesetzlichen Feiertag oder eine lokale Schließung zu markieren oder zu entfernen.",
+      "Нажмите на любой день, чтобы отметить или снять официальный праздник или локальное закрытие."
+    ],
+    "Today": [
+      "Hoy",
+      "今天",
+      "आज",
+      "اليوم",
+      "Hoje",
+      "Aujourd'hui",
+      "Heute",
+      "Сегодня"
+    ],
+    "Sync year holidays": [
+      "Sincronizar año",
+      "同步全年节假日",
+      "वर्ष के अवकाश सिंक करें",
+      "مزامنة عطلات السنة",
+      "Sincronizar ano",
+      "Synchroniser l'année",
+      "Jahr synchronisieren",
+      "Синхронизировать год"
+    ],
+    "Holidays synced": [
+      "Feriados sincronizados",
+      "节假日已同步",
+      "अवकाश सिंक हो गए",
+      "تمت مزامنة العطلات",
+      "Feriados sincronizados",
+      "Jours fériés synchronisés",
+      "Feiertage synchronisiert",
+      "Праздники синхронизированы"
+    ],
+    "Holiday API unavailable: copied previous year's holidays. Please review movable dates.": [
+      "API de feriados no disponible: se copiaron los del año anterior. Revise feriados móviles (Semana Santa, elecciones).",
+      "节假日接口不可用：已复制去年的节假日，请检查浮动假日。",
+      "अवकाश API अनुपलब्ध: पिछले वर्ष के अवकाश कॉपी किए गए। कृपया चल तिथियाँ जांचें।",
+      "واجهة العطلات غير متوفرة: تم نسخ عطلات العام السابق. يرجى مراجعة التواريخ المتغيرة.",
+      "API de feriados indisponível: feriados do ano anterior copiados. Revise datas móveis.",
+      "API des jours fériés indisponible : jours de l'an dernier copiés. Vérifiez les dates mobiles.",
+      "Feiertags-API nicht verfügbar: Feiertage des Vorjahres kopiert. Bitte bewegliche Daten prüfen.",
+      "API праздников недоступен: скопированы праздники прошлого года. Проверьте переходящие даты."
+    ],
+    "Load official holidays for": [
+      "Cargar feriados oficiales de",
+      "加载官方节假日",
+      "आधिकारिक अवकाश लोड करें",
+      "تحميل العطلات الرسمية لعام",
+      "Carregar feriados oficiais de",
+      "Charger les jours fériés officiels de",
+      "Gesetzliche Feiertage laden für",
+      "Загрузить официальные праздники за"
+    ],
+    "Fetches missing official holidays for this year without overwriting local closures or manual edits. Falls back to the previous year if offline.": [
+      "Consulta el calendario oficial y agrega los feriados faltantes sin borrar cierres locales ni ediciones manuales. Si no hay conexión, copia los del año anterior para revisión.",
+      "从官方日历获取今年缺失的节假日，不会覆盖本地停业或手动修改。离线时将复制去年的节假日供检查。",
+      "आधिकारिक कैलेंडर से इस वर्ष के शेष अवकाश लाता है, स्थानीय बंदी या मैनुअल संपादन हटाए बिना। ऑफ़लाइन होने पर पिछले वर्ष की प्रतिलिपि बनाता है।",
+      "يجلب العطلات الرسمية الناقصة لهذا العام دون المساس بالإغلاقات المحلية أو التعديلات اليدوية. عند انقطاع الاتصال ينسخ عطلات العام السابق للمراجعة.",
+      "Consulta o calendário oficial e adiciona feriados faltantes sem sobrescrever fechamentos locais ou edições manuais. Sem conexão, copia os do ano anterior para revisão.",
+      "Récupère les jours fériés officiels manquants sans écraser les fermetures locales ni vos modifications. Hors ligne, copie l'année précédente pour vérification.",
+      "Lädt fehlende gesetzliche Feiertage ohne lokale Schließungen oder manuelle Änderungen zu überschreiben. Offline werden die des Vorjahres zur Prüfung kopiert.",
+      "Загружает недостающие официальные праздники, не затрагивая локальные закрытия и ручные правки. Без сети копирует прошлый год для проверки."
+    ],
+    "Automatic sync": [
+      "Sincronización automática",
+      "自动同步",
+      "स्वचालित सिंक",
+      "المزامنة التلقائية",
+      "Sincronização automática",
+      "Synchronisation automatique",
+      "Automatische Synchronisierung",
+      "Автоматическая синхронизация"
+    ],
+    "Automatic holiday sync is not configured yet.": [
+      "Falta configurar la sincronización automática de feriados.",
+      "尚未配置自动节假日同步。",
+      "स्वचालित अवकाश सिंक अभी कॉन्फ़िगर नहीं है।",
+      "لم يتم إعداد المزامنة التلقائية للعطلات بعد.",
+      "A sincronização automática de feriados ainda não foi configurada.",
+      "La synchronisation automatique des jours fériés n'est pas encore configurée.",
+      "Die automatische Feiertagssynchronisierung ist noch nicht konfiguriert.",
+      "Автоматическая синхронизация праздников ещё не настроена."
+    ],
+    "Configure automatic sync": [
+      "Configurar sincronización",
+      "配置自动同步",
+      "स्वचालित सिंक कॉन्फ़िगर करें",
+      "إعداد المزامنة التلقائية",
+      "Configurar sincronização",
+      "Configurer la synchronisation",
+      "Synchronisierung konfigurieren",
+      "Настроить синхронизацию"
+    ],
+    "Frequency": [
+      "Frecuencia",
+      "频率",
+      "आवृत्ति",
+      "التكرار",
+      "Frequência",
+      "Fréquence",
+      "Häufigkeit",
+      "Частота"
+    ],
+    "Day of month": [
+      "Día del mes",
+      "每月日期",
+      "महीने का दिन",
+      "يوم الشهر",
+      "Dia do mês",
+      "Jour du mois",
+      "Tag des Monats",
+      "День месяца"
+    ],
+    "Next-year months": [
+      "Meses para preparar año siguiente (ej. 11,12)",
+      "准备下一年月份（如 11,12）",
+      "अगले वर्ष के महीने (जैसे 11,12)",
+      "أشهر تحضير العام القادم (مثل 11,12)",
+      "Meses para preparar o próximo ano (ex. 11,12)",
+      "Mois de préparation de l'année suivante (ex. 11,12)",
+      "Monate für das Folgejahr (z. B. 11,12)",
+      "Месяцы подготовки следующего года (напр. 11,12)"
+    ],
+    "Monthly": [
+      "Mensual",
+      "每月",
+      "मासिक",
+      "شهري",
+      "Mensal",
+      "Mensuel",
+      "Monatlich",
+      "Ежемесячно"
+    ],
+    "Weekly": [
+      "Semanal",
+      "每周",
+      "साप्ताहिक",
+      "أسبوعي",
+      "Semanal",
+      "Hebdomadaire",
+      "Wöchentlich",
+      "Еженедельно"
+    ],
+    "Yearly": [
+      "Anual",
+      "每年",
+      "वार्षिक",
+      "سنوي",
+      "Anual",
+      "Annuel",
+      "Jährlich",
+      "Ежегодно"
+    ],
+    "Save and sync": [
+      "Guardar y sincronizar",
+      "保存并同步",
+      "सहेजें और सिंक करें",
+      "حفظ ومزامنة",
+      "Salvar e sincronizar",
+      "Enregistrer et synchroniser",
+      "Speichern und synchronisieren",
+      "Сохранить и синхронизировать"
+    ]
   }
 }

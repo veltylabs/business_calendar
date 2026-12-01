@@ -2,14 +2,14 @@ module github.com/veltylabs/business_calendar/stories
 
 go 1.27.4
 
-replace github.com/veltylabs/business_calendar => ../
+replace github.com/veltylabs/business_calendar => ..
 
 require (
 	github.com/veltylabs/business_calendar v0.5.69
 	webtyp.com/apptest v0.0.6
 	webtyp.com/components v0.8.63
 	webtyp.com/lang v0.1.22
-	webtyp.com/widget v0.6.54
+	webtyp.com/widget v0.6.56
 )
 
 require (
@@ -28,8 +28,8 @@ require (
 	webtyp.com/color v0.1.6 // indirect
 	webtyp.com/context v0.0.23 // indirect
 	webtyp.com/country v0.0.2 // indirect
-	webtyp.com/crud v0.0.21 // indirect
-	webtyp.com/css v0.4.31 // indirect
+	webtyp.com/crud v0.0.22 // indirect
+	webtyp.com/css v0.4.35 // indirect
 	webtyp.com/dbus v0.1.1 // indirect
 	webtyp.com/ddl v0.0.59 // indirect
 	webtyp.com/definitioncheck v0.0.10 // indirect
@@ -47,8 +47,8 @@ require (
 	webtyp.com/fmt v1.0.4 // indirect
 	webtyp.com/font v0.0.5 // indirect
 	webtyp.com/goesm v0.1.3 // indirect
-	webtyp.com/html v0.0.34 // indirect
-	webtyp.com/icons v0.0.33 // indirect
+	webtyp.com/html v0.0.35 // indirect
+	webtyp.com/icons v0.0.42 // indirect
 	webtyp.com/image v0.1.16 // indirect
 	webtyp.com/input v0.2.7 // indirect
 	webtyp.com/js v0.1.8 // indirect
@@ -71,3 +71,7 @@ require (
 	webtyp.com/view v0.6.95 // indirect
 	webtyp.com/webauthn v0.1.16 // indirect
 )
+
+replace webtyp.com/components => ../../../../webtyp/components
+
+replace webtyp.com/view => ../../../../webtyp/view

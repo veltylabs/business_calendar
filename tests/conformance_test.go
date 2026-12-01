@@ -34,8 +34,8 @@ func TestNewBusinessHoursView_ListsWeek(t *testing.T) {
 	if _, ok := p.(view.Saver); !ok {
 		t.Error("business hours presenter must be save-capable (upsert)")
 	}
-	if _, ok := p.(view.Deleter); ok {
-		t.Error("business hours presenter must not be delete-capable")
+	if _, ok := p.(view.Deleter); !ok {
+		t.Error("business hours presenter must be delete-capable (multi-band schedules, D4)")
 	}
 }
 

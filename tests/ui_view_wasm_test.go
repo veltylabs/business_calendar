@@ -51,14 +51,13 @@ func TestWASM_BusinessCalendar_Screens(t *testing.T) {
 	}
 
 	children := root.Children
-	if len(children) != 3 {
-		t.Fatalf("se esperaban 3 pantallas hijas, pero hay %d", len(children))
+	if len(children) != 2 {
+		t.Fatalf("se esperaban 2 pantallas hijas (Horario y Feriados y cierres), pero hay %d", len(children))
 	}
 
 	expectedIDs := []string{
 		ui.ID + "." + ui.TabHoursID,
 		ui.ID + "." + ui.TabHolidaysID,
-		ui.ID + "." + ui.TabClosuresID,
 	}
 
 	for i, child := range children {
@@ -71,8 +70,11 @@ func TestWASM_BusinessCalendar_Screens(t *testing.T) {
 		if child.ID != expectedIDs[i] {
 			t.Errorf("el hijo %d debería tener ID %q, pero tiene %q", i, expectedIDs[i], child.ID)
 		}
-		if child.Presenter == nil {
-			t.Errorf("el hijo %d no tiene Presenter definido", i)
+		if child.PrimaryCard == nil {
+			t.Errorf("el hijo %d no tiene PrimaryCard definido", i)
 		}
+	}
+	if children[0].Icon == children[1].Icon {
+		t.Errorf("las pantallas Horario y Feriados y cierres deben tener íconos distintos (D6), ambas tienen %q", children[0].Icon)
 	}
 }
