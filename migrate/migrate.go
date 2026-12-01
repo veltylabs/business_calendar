@@ -27,10 +27,17 @@ import (
 func Migrate(conn ddl.Execer, ddlCompiler ddl.Compiler) error {
 	// Sync y no CreateTable: crea la tabla que falta y además agrega las columnas que un modelo
 	// ganó, así un campo nuevo llega a una base ya instalada. Flujo: https://github.com/webtyp/ddl/blob/main/docs/diagrams/SYNC_FLOW.md
-	return ddl.New(conn, ddlCompiler).Sync(
+	if err := ddl.New(conn, ddlCompiler).Sync(
 		&businesscalendar.BusinessHours{},
 		&businesscalendar.Holiday{},
 		&businesscalendar.Closure{},
 		&businesscalendar.HolidaySyncConfig{},
-	)
+	); err != nil {
+		return err
+	}
+	// En bases creadas antes del soporte multi-tramo (D4), day_of_week tenía UNIQUE
+	// (business_hours_day_of_week_key). ddl.Sync no elimina constraints heredadas,
+	// así que la quitamos aquí de forma idempotente para permitir varios tramos por día.
+	_, _ = conn.Exec("ALTER TABLE business_hours DROP CONSTRAINT IF EXISTS business_hours_day_of_week_key")
+	return nil
 }

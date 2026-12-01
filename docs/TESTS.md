@@ -57,3 +57,4 @@
 | [TestHolidaySync_UsesInjectedSource](../tests/sync_test.go) | `SyncYear` importa feriados desde `HolidaySource` inyectada de forma idempotente (D7) |
 | [TestHolidaySync_FallsBackToPreviousYearOnError](../tests/sync_test.go) | si `HolidaySource` falla, `SyncYear` copia el año anterior y devuelve `fallback=true` (D7) |
 | [TestHolidaySync_IsSyncDueCatchUp](../tests/sync_test.go) | si el servidor estuvo apagado el día programado, `IsSyncDue` detecta el atraso al arrancar (D10) |
+| [TestNagerDecodeFiltersGlobal](../holidays/nager_test.go) | el decodificador isomórfico `webtyp/json` de Nager filtra feriados regionales (`global: false`) y usa `name` si falta `localName` (D9) |

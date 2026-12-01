@@ -108,7 +108,7 @@ func (v *HoursView) Render() *Element {
 		Content: html.Div().BindChildren(v.editNodes),
 	}
 	hint := html.P().Set(clsHoursHint.AsAttr()).
-		Text(lang.Translate("Click an empty day to add a schedule band, drag handles to adjust, or tap a band to edit or repeat.").String())
+		Text(lang.Translate("Public opening hours of the establishment. Tap an empty day to add a band, drag edges to adjust, or tap a band to edit or repeat.").String())
 	return html.Div().Set(clsHoursRoot.AsAttr()).Child(hint, html.Div().BindChildren(v.gridNodes), v.editModal)
 }
 
@@ -134,17 +134,10 @@ func (v *HoursView) reload() {
 }
 
 func (v *HoursView) buildGrid() *Element {
-	const defaultOpen, defaultClose = 7 * 60, 22 * 60
-	days := make([]weekgrid.Day, 0, 7)
-	for _, wd := range weekDayOrder {
-		days = append(days, weekgrid.Day{
-			Weekday:  wd,
-			Label:    lang.Translate(weekDayShortKeys[wd]).String(),
-			OpenMin:  defaultOpen,
-			CloseMin: defaultClose,
-		})
-	}
+	const fallbackOpen, fallbackClose = 8 * 60, 20 * 60
 	var bands []weekgrid.Band
+	minOpen, maxClose := fallbackOpen, fallbackClose
+	first := true
 	for _, r := range v.rows {
 		if !r.IsOpen {
 			continue
@@ -154,6 +147,16 @@ func (v *HoursView) buildGrid() *Element {
 		if !ok1 || !ok2 || sm >= em {
 			continue
 		}
+		if first {
+			minOpen, maxClose, first = sm, em, false
+		} else {
+			if sm < minOpen {
+				minOpen = sm
+			}
+			if em > maxClose {
+				maxClose = em
+			}
+		}
 		bands = append(bands, weekgrid.Band{
 			ID:       r.Id,
 			Day:      int(r.DayOfWeek),
@@ -161,11 +164,21 @@ func (v *HoursView) buildGrid() *Element {
 			EndMin:   em,
 		})
 	}
+	days := make([]weekgrid.Day, 0, 7)
+	for _, wd := range weekDayOrder {
+		days = append(days, weekgrid.Day{
+			Weekday:  wd,
+			Label:    lang.Translate(weekDayShortKeys[wd]).String(),
+			OpenMin:  minOpen,
+			CloseMin: maxClose,
+		})
+	}
 	wg := &weekgrid.WeekGrid{
 		Days:               days,
 		Bands:              bands,
 		StepMin:            30,
 		DefaultDurationMin: 240,
+		HorizontalLabels:   true,
 		BandButtonName:     ButtonHoursBand,
 		OnCreate: func(day, startMin, endMin int) {
 			v.createBand(day, startMin, endMin)

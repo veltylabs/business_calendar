@@ -160,15 +160,15 @@
       "Öffentliche und offizielle Feiertage, an denen das Geschäft geschlossen bleibt.",
       "Государственные и официальные праздники, когда предприятие остается закрытым."
     ],
-    "Regular weekly business hours and schedule by day of week.": [
-      "Horario comercial semanal regular y cronograma por día de la semana.",
-      "常规每周营业时间和按天安排的时间表。",
-      "नियमित साप्ताहिक व्यावसायिक घंटे और सप्ताह के दिन के अनुसार कार्यक्रम।",
-      "ساعات العمل الأسبوعية العادية والجدول الزمني حسب يوم الأسبوع.",
-      "Horário comercial semanal regular e cronograma por dia da semana.",
-      "Heures d'ouverture hebdomadaires régulières et calendrier par jour de la semaine.",
-      "Reguläre wöchentliche Geschäftszeiten und Zeitplan nach Wochentag.",
-      "Регулярные еженедельные рабочие часы и график по дням недели."
+    "Public opening hours of the establishment by day of week (not staff shifts).": [
+      "Horario de atención al público del establecimiento por día de la semana (no corresponde a los turnos del personal).",
+      "机构每周面向公众的营业时间（非员工排班）。",
+      "सप्ताह के दिन के अनुसार संस्थान का जन-सेवा समय (कर्मचारी शिफ्ट नहीं)।",
+      "ساعات استقبال الجمهور للمؤسسة حسب يوم الأسبوع (وليست مناوبات الموظفين).",
+      "Horário de atendimento ao público do estabelecimento por dia da semana (não corresponde aos turnos da equipe).",
+      "Horaires d'ouverture au public de l'établissement par jour de la semaine (hors plannings du personnel).",
+      "Öffnungszeiten der Einrichtung für das Publikum nach Wochentag (keine Personalschichten).",
+      "Часы приёма посетителей учреждения по дням недели (не смены персонала)."
     ],
     "Special scheduled closures and extraordinary non-working days.": [
       "Cierres especiales programados y días no laborables extraordinarios.",
@@ -310,15 +310,15 @@
       "Öffnungsminute",
       "минута открытия"
     ],
-    "Click an empty day to add a schedule band, drag handles to adjust, or tap a band to edit or repeat.": [
-      "Toca un día vacío para agregar un tramo, arrastra los bordes para ajustar, o toca un tramo para editar o repetir.",
-      "点击空白日期添加时段，拖动边缘调整，或点击时段进行编辑或重复。",
-      "समय-सीमा जोड़ने के लिए खाली दिन पर टैप करें, समायोजित करने के लिए किनारे खींचें, या संपादित/दोहराने के लिए बैंड पर टैप करें।",
-      "انقر على يوم فارغ لإضافة فترة، أو اسحب الحواف للتعديل، أو انقر على فترة للتعديل أو التكرار.",
-      "Toque em um dia vazio para adicionar uma faixa, arraste as bordas para ajustar ou toque em uma faixa para editar ou repetir.",
-      "Cliquez sur un jour vide pour ajouter un créneau, faites glisser les bords pour ajuster ou touchez un créneau pour modifier ou répéter.",
-      "Tippen Sie auf einen freien Tag, um einen Zeitraum hinzuzufügen, ziehen Sie die Ränder zum Anpassen oder tippen Sie auf einen Zeitraum zum Bearbeiten.",
-      "Нажмите на пустой день, чтобы добавить интервал, перетащите края для настройки или нажмите на интервал для редактирования."
+    "Public opening hours of the establishment. Tap an empty day to add a band, drag edges to adjust, or tap a band to edit or repeat.": [
+      "Horario de atención al público del establecimiento. Toca un día vacío para agregar un tramo, arrastra los bordes para ajustar o toca un tramo para editar o repetir.",
+      "机构面向公众的营业时间。点击空白日期添加时段，拖动边缘调整，或点击时段进行编辑或重复。",
+      "संस्थान का जन-सेवा समय। समय-सीमा जोड़ने के लिए खाली दिन पर टैप करें, समायोजित करने के लिए किनारे खींचें, या संपादित/दोहराने के लिए बैंड पर टैप करें।",
+      "ساعات استقبال الجمهور للمؤسسة. انقر على يوم فارغ لإضافة فترة، أو اسحب الحواف للتعديل، أو انقر على فترة للتعديل أو التكرار.",
+      "Horário de atendimento ao público do estabelecimento. Toque em um dia vazio para adicionar uma faixa, arraste as bordas para ajustar ou toque em uma faixa para editar ou repetir.",
+      "Horaires d'ouverture au public de l'établissement. Touchez un jour vide pour ajouter un créneau, faites glisser les bords pour ajuster ou touchez un créneau pour modifier ou répéter.",
+      "Öffnungszeiten der Einrichtung für das Publikum. Tippen Sie auf einen freien Tag, um einen Zeitraum hinzuzufügen, ziehen Sie die Ränder zum Anpassen oder tippen Sie auf einen Zeitraum zum Bearbeiten.",
+      "Часы приёма посетителей учреждения. Нажмите на пустой день, чтобы добавить интервал, перетащите края для настройки или нажмите на интервал для редактирования."
     ],
     "Official holiday": [
       "Feriado oficial",

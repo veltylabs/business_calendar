@@ -18,7 +18,7 @@ const (
 
 const (
 	TabHoursID       = "hours"
-	TabHoursLabel    = "Horario"
+	TabHoursLabel    = "Horario de atención"
 	TabHolidaysID    = "holidays"
 	TabHolidaysLabel = "Feriados y cierres"
 	TabClosuresID    = "closures"
@@ -28,7 +28,7 @@ const (
 
 const (
 	descCalendarGroup lang.Text = "Business calendar: opening hours, official holidays and scheduled closures."
-	descHours         lang.Text = "Regular weekly business hours and schedule by day of week."
+	descHours         lang.Text = "Public opening hours of the establishment by day of week (not staff shifts)."
 	descHolidays      lang.Text = "Official holidays and extraordinary local closures in one annual calendar."
 )
 

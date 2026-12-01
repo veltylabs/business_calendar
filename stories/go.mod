@@ -5,9 +5,9 @@ go 1.27.4
 replace github.com/veltylabs/business_calendar => ..
 
 require (
-	github.com/veltylabs/business_calendar v0.5.69
+	github.com/veltylabs/business_calendar v0.5.70
 	webtyp.com/apptest v0.0.6
-	webtyp.com/components v0.8.63
+	webtyp.com/components v0.8.82
 	webtyp.com/lang v0.1.22
 	webtyp.com/widget v0.6.56
 )
@@ -29,7 +29,7 @@ require (
 	webtyp.com/context v0.0.23 // indirect
 	webtyp.com/country v0.0.2 // indirect
 	webtyp.com/crud v0.0.22 // indirect
-	webtyp.com/css v0.4.35 // indirect
+	webtyp.com/css v0.4.36 // indirect
 	webtyp.com/dbus v0.1.1 // indirect
 	webtyp.com/ddl v0.0.59 // indirect
 	webtyp.com/definitioncheck v0.0.10 // indirect
@@ -44,7 +44,7 @@ require (
 	webtyp.com/filepath v0.1.3 // indirect
 	webtyp.com/files v0.0.4 // indirect
 	webtyp.com/filetype v0.1.1 // indirect
-	webtyp.com/fmt v1.0.4 // indirect
+	webtyp.com/fmt v1.0.5 // indirect
 	webtyp.com/font v0.0.5 // indirect
 	webtyp.com/goesm v0.1.3 // indirect
 	webtyp.com/html v0.0.35 // indirect
@@ -68,7 +68,7 @@ require (
 	webtyp.com/svg v0.3.43 // indirect
 	webtyp.com/time v0.6.7 // indirect
 	webtyp.com/tinygo v1.0.2 // indirect
-	webtyp.com/view v0.6.95 // indirect
+	webtyp.com/view v0.6.100 // indirect
 	webtyp.com/webauthn v0.1.16 // indirect
 )
 
