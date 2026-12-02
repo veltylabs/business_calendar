@@ -32,6 +32,7 @@ func (v *CalendarView) RenderCSS() *css.Stylesheet {
 		Part(PartLegendItem, style.Row(style.Space2), style.CenterContent(), style.FontSize(style.TextXs)).
 		Part(PartSwatchHoliday, style.As(style.Danger), style.Round(style.RadiusSm), style.Pad(style.Space2)).
 		Part(PartSwatchClosure, style.As(style.Highlight), style.Round(style.RadiusSm), style.Pad(style.Space2)).
+		Part(PartSwatchOff, style.As(style.Inset), style.Round(style.RadiusSm), style.Pad(style.Space2)).
 		Part(PartSwatchToday, style.As(style.AccentOutline), style.Round(style.RadiusSm), style.Pad(style.Space2)).
 		Part(PartSyncBar, style.Stack(style.Space2), style.CenterContent(), style.Pad(style.Space2)).
 		Part(PartForm, style.Stack(style.Space3)).

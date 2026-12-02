@@ -28,6 +28,7 @@ const (
 	PartSwatchHoliday = widget.Part("swatch-holiday")
 	PartSwatchClosure = widget.Part("swatch-closure")
 	PartSwatchToday   = widget.Part("swatch-today")
+	PartSwatchOff     = widget.Part("swatch-off")
 	PartSyncBar       = widget.Part("sync-bar")
 )
 
@@ -54,6 +55,7 @@ var (
 	clsCalSHol   = NameCalendarView.Class(PartSwatchHoliday)
 	clsCalSClos  = NameCalendarView.Class(PartSwatchClosure)
 	clsCalSToday = NameCalendarView.Class(PartSwatchToday)
+	clsCalSOff   = NameCalendarView.Class(PartSwatchOff)
 	clsCalSync   = NameCalendarView.Class(PartSyncBar)
 	clsCalForm   = NameCalendarView.Class(PartForm)
 	clsCalField  = NameCalendarView.Class(PartField)
@@ -78,6 +80,7 @@ type CalendarView struct {
 
 	holidays   []businesscalendar.Holiday
 	closures   []businesscalendar.Closure
+	openDays   [7]bool // weekdays (0=Sunday) with at least one open business-hours band
 	advice     businesscalendar.HolidaySyncAdvice
 	gridNodes  *SignalNodes
 	badgeCount *SignalString
@@ -118,12 +121,15 @@ func NewCalendarView(caller router.Caller, zone time.Zone, notices events.Subscr
 		if topic := crud.EntityChangedTopic((&businesscalendar.Closure{}).ModelName()); topic != "" {
 			notices.Subscribe(topic, reloadIfActive)
 		}
+		if topic := crud.EntityChangedTopic((&businesscalendar.BusinessHours{}).ModelName()); topic != "" {
+			notices.Subscribe(topic, reloadIfActive)
+		}
 	}
 	return v
 }
 
-func (v *CalendarView) WidgetName() widget.Name { return NameCalendarView }
-func (v *CalendarView) WidgetKind() widget.Kind { return widget.Region }
+func (v *CalendarView) WidgetName() widget.Name     { return NameCalendarView }
+func (v *CalendarView) WidgetKind() widget.Kind     { return widget.Region }
 func (v *CalendarView) UseNotifier(n view.Notifier) { v.notifier = n }
 
 // Badge expone la burbuja estándar de conteo de alertas pendientes al layout global (platformd / layout.Badged),
@@ -181,6 +187,7 @@ func (v *CalendarView) Render() *Element {
 	legend := html.Div().Set(clsCalLegend.AsAttr()).Child(
 		html.Span().Set(clsCalLItem.AsAttr()).Child(html.Span().Set(clsCalSHol.AsAttr()), html.Span().Text(lang.Translate("Official holiday").String())),
 		html.Span().Set(clsCalLItem.AsAttr()).Child(html.Span().Set(clsCalSClos.AsAttr()), html.Span().Text(lang.Translate("Local closure").String())),
+		html.Span().Set(clsCalLItem.AsAttr()).Child(html.Span().Set(clsCalSOff.AsAttr()), html.Span().Text(lang.Translate("Not open").String())),
 		html.Span().Set(clsCalLItem.AsAttr()).Child(html.Span().Set(clsCalSToday.AsAttr()), html.Span().Text(lang.Translate("Today").String())),
 	)
 	v.gridNodes = NewNodes(v.buildGridAndSync()...)
@@ -223,14 +230,28 @@ func (v *CalendarView) reload() {
 			for _, c := range *clos {
 				v.closures = append(v.closures, *c)
 			}
-			adv := &businesscalendar.HolidaySyncAdviceList{}
-			advOp := router.Operation{Module: businesscalendar.Definition.Name, Entity: (&businesscalendar.HolidaySyncAdvice{}).ModelName(), Action: model.Read}
-			v.caller.Call(advOp, &crud.ReadArgs{Limit: 1}, adv, func(advErr error) {
-				if advErr == nil && len(*adv) > 0 {
-					v.advice = *(*adv)[0]
+			hours := &businesscalendar.BusinessHoursList{}
+			hoursOp := router.Operation{Module: businesscalendar.Definition.Name, Entity: (&businesscalendar.BusinessHours{}).ModelName(), Action: model.Read}
+			v.caller.Call(hoursOp, &crud.ReadArgs{Limit: crud.MaxPage}, hours, func(err error) {
+				if err != nil {
+					view.NotifySave(v.notifier, err)
+					return
 				}
-				v.syncBadge()
-				v.repaintGrid()
+				v.openDays = [7]bool{}
+				for _, h := range *hours {
+					if h.IsOpen && h.DayOfWeek >= 0 && h.DayOfWeek < 7 {
+						v.openDays[h.DayOfWeek] = true
+					}
+				}
+				adv := &businesscalendar.HolidaySyncAdviceList{}
+				advOp := router.Operation{Module: businesscalendar.Definition.Name, Entity: (&businesscalendar.HolidaySyncAdvice{}).ModelName(), Action: model.Read}
+				v.caller.Call(advOp, &crud.ReadArgs{Limit: 1}, adv, func(advErr error) {
+					if advErr == nil && len(*adv) > 0 {
+						v.advice = *(*adv)[0]
+					}
+					v.syncBadge()
+					v.repaintGrid()
+				})
 			})
 		})
 	})
@@ -404,6 +425,7 @@ func (v *CalendarView) buildGrid() *Element {
 			marks = append(marks, yeargrid.DayMark{Month: mo, Day: d, Label: c.Reason, Kind: yeargrid.KindClosure})
 		}
 	}
+	marks = append(marks, v.notOpenMarks()...)
 	ty, tm, td := v.todayYMD()
 	yg := &yeargrid.YearGrid{
 		Year:       v.year,
@@ -420,6 +442,35 @@ func (v *CalendarView) buildGrid() *Element {
 		},
 	}
 	return yg.Render()
+}
+
+// notOpenMarks bloquea cada fecha del año cuyo día de semana no tiene tramos en
+// Horario de atención (p. ej. «Domingo: No se atiende»). Sin ningún horario
+// cargado no bloquea nada: aún no hay semana que respetar.
+func (v *CalendarView) notOpenMarks() []yeargrid.DayMark {
+	anyOpen := false
+	for _, open := range v.openDays {
+		anyOpen = anyOpen || open
+	}
+	if !anyOpen {
+		return nil
+	}
+	var labels [7]string
+	for wd, open := range v.openDays {
+		if !open {
+			labels[wd] = lang.Translate(weekDayFullKeys[wd]).String() + ": " + lang.Translate("Not open").String()
+		}
+	}
+	var marks []yeargrid.DayMark
+	for mo := 1; mo <= 12; mo++ {
+		for d := 1; d <= yeargrid.DaysInMonth(v.year, mo); d++ {
+			wd := time.WeekdayUTC(time.DateUTC(v.year, mo, d, 0, 0, 0))
+			if !v.openDays[wd] {
+				marks = append(marks, yeargrid.DayMark{Month: mo, Day: d, Label: labels[wd], Kind: yeargrid.KindUnavailable})
+			}
+		}
+	}
+	return marks
 }
 
 func (v *CalendarView) syncCurrentYear() {
