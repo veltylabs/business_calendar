@@ -3,7 +3,7 @@ module github.com/veltylabs/business_calendar
 go 1.26.8
 
 require (
-	webtyp.com/components v0.8.83
+	webtyp.com/components v0.8.84
 	webtyp.com/crud v0.0.22
 	webtyp.com/css v0.4.36
 	webtyp.com/ddl v0.0.59
