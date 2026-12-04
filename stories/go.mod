@@ -6,7 +6,7 @@ replace github.com/veltylabs/business_calendar => ..
 
 require (
 	github.com/veltylabs/business_calendar v0.5.77
-	webtyp.com/apptest v0.0.8
+	webtyp.com/apptest v0.0.10
 	webtyp.com/components v0.8.85
 	webtyp.com/lang v0.1.24
 	webtyp.com/widget v0.6.58
