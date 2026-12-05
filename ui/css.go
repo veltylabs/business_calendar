@@ -4,44 +4,44 @@ package ui
 
 import (
 	"webtyp.com/css"
-	"webtyp.com/widget/style"
+	"webtyp.com/widgetstyle"
 )
 
 // RenderCSS define la hoja de estilos de HoursView con tokens del catálogo.
 func (v *HoursView) RenderCSS() *css.Stylesheet {
-	return style.For(v).
-		Root(style.Stack(style.Space3), style.Pad(style.Space3)).
-		Part(PartHint, style.FontSize(style.TextSm), style.Glyph(style.Subtle)).
-		Part(PartForm, style.Stack(style.Space3)).
-		Part(PartField, style.Stack(style.Space1)).
-		Part(PartLabel, style.FontSize(style.TextXs), style.FontWeight(style.WeightBold)).
-		Part(PartInput, style.ControlBox(), style.As(style.Field), style.FontSize(style.TextSm)).
-		Part(PartActions, style.Row(style.Space2)).
-		Part(PartBtnPrimary, style.Button(style.Primary)).
-		Part(PartBtnSecondary, style.Button(style.Secondary)).
-		Part(PartBtnDanger, style.Button(style.DangerWash)).
+	return widgetstyle.For(v).
+		Root(widgetstyle.Stack(widgetstyle.Space3), widgetstyle.Pad(widgetstyle.Space3)).
+		Part(PartHint, widgetstyle.FontSize(widgetstyle.TextSm), widgetstyle.Glyph(widgetstyle.Subtle)).
+		Part(PartForm, widgetstyle.Stack(widgetstyle.Space3)).
+		Part(PartField, widgetstyle.Stack(widgetstyle.Space1)).
+		Part(PartLabel, widgetstyle.FontSize(widgetstyle.TextXs), widgetstyle.FontWeight(widgetstyle.WeightBold)).
+		Part(PartInput, widgetstyle.ControlBox(), widgetstyle.As(widgetstyle.Field), widgetstyle.FontSize(widgetstyle.TextSm)).
+		Part(PartActions, widgetstyle.Row(widgetstyle.Space2)).
+		Part(PartBtnPrimary, widgetstyle.Button(widgetstyle.Primary)).
+		Part(PartBtnSecondary, widgetstyle.Button(widgetstyle.Secondary)).
+		Part(PartBtnDanger, widgetstyle.Button(widgetstyle.DangerWash)).
 		Stylesheet()
 }
 
 // RenderCSS define la hoja de estilos de CalendarView con tokens del catálogo.
 func (v *CalendarView) RenderCSS() *css.Stylesheet {
-	return style.For(v).
-		Root(style.Stack(style.Space3), style.Pad(style.Space3)).
-		Part(PartHint, style.FontSize(style.TextSm), style.Glyph(style.Subtle)).
-		Part(PartLegend, style.Row(style.Space4), style.CenterContent()).
-		Part(PartLegendItem, style.Row(style.Space2), style.CenterContent(), style.FontSize(style.TextXs)).
-		Part(PartSwatchHoliday, style.As(style.Danger), style.Round(style.RadiusSm), style.Pad(style.Space2)).
-		Part(PartSwatchClosure, style.As(style.Highlight), style.Round(style.RadiusSm), style.Pad(style.Space2)).
-		Part(PartSwatchOff, style.As(style.Inset), style.Round(style.RadiusSm), style.Pad(style.Space2)).
-		Part(PartSwatchToday, style.As(style.AccentOutline), style.Round(style.RadiusSm), style.Pad(style.Space2)).
-		Part(PartSyncBar, style.Stack(style.Space2), style.CenterContent(), style.Pad(style.Space2)).
-		Part(PartForm, style.Stack(style.Space3)).
-		Part(PartField, style.Stack(style.Space1)).
-		Part(PartLabel, style.FontSize(style.TextXs), style.FontWeight(style.WeightBold)).
-		Part(PartInput, style.ControlBox(), style.As(style.Field), style.FontSize(style.TextSm)).
-		Part(PartActions, style.Row(style.Space2)).
-		Part(PartBtnPrimary, style.Button(style.Primary)).
-		Part(PartBtnSecondary, style.Button(style.Secondary)).
-		Part(PartBtnDanger, style.Button(style.DangerWash)).
+	return widgetstyle.For(v).
+		Root(widgetstyle.Stack(widgetstyle.Space3), widgetstyle.Pad(widgetstyle.Space3)).
+		Part(PartHint, widgetstyle.FontSize(widgetstyle.TextSm), widgetstyle.Glyph(widgetstyle.Subtle)).
+		Part(PartLegend, widgetstyle.Row(widgetstyle.Space4), widgetstyle.CenterContent()).
+		Part(PartLegendItem, widgetstyle.Row(widgetstyle.Space2), widgetstyle.CenterContent(), widgetstyle.FontSize(widgetstyle.TextXs)).
+		Part(PartSwatchHoliday, widgetstyle.As(widgetstyle.Danger), widgetstyle.Round(widgetstyle.RadiusSm), widgetstyle.Pad(widgetstyle.Space2)).
+		Part(PartSwatchClosure, widgetstyle.As(widgetstyle.Highlight), widgetstyle.Round(widgetstyle.RadiusSm), widgetstyle.Pad(widgetstyle.Space2)).
+		Part(PartSwatchOff, widgetstyle.As(widgetstyle.Inset), widgetstyle.Round(widgetstyle.RadiusSm), widgetstyle.Pad(widgetstyle.Space2)).
+		Part(PartSwatchToday, widgetstyle.As(widgetstyle.AccentOutline), widgetstyle.Round(widgetstyle.RadiusSm), widgetstyle.Pad(widgetstyle.Space2)).
+		Part(PartSyncBar, widgetstyle.Stack(widgetstyle.Space2), widgetstyle.CenterContent(), widgetstyle.Pad(widgetstyle.Space2)).
+		Part(PartForm, widgetstyle.Stack(widgetstyle.Space3)).
+		Part(PartField, widgetstyle.Stack(widgetstyle.Space1)).
+		Part(PartLabel, widgetstyle.FontSize(widgetstyle.TextXs), widgetstyle.FontWeight(widgetstyle.WeightBold)).
+		Part(PartInput, widgetstyle.ControlBox(), widgetstyle.As(widgetstyle.Field), widgetstyle.FontSize(widgetstyle.TextSm)).
+		Part(PartActions, widgetstyle.Row(widgetstyle.Space2)).
+		Part(PartBtnPrimary, widgetstyle.Button(widgetstyle.Primary)).
+		Part(PartBtnSecondary, widgetstyle.Button(widgetstyle.Secondary)).
+		Part(PartBtnDanger, widgetstyle.Button(widgetstyle.DangerWash)).
 		Stylesheet()
 }

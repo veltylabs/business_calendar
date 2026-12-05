@@ -1,17 +1,17 @@
 module github.com/veltylabs/business_calendar
 
-go 1.26.8
+go 1.27.4
 
 require (
-	webtyp.com/components v0.8.85
+	webtyp.com/components v0.8.86
 	webtyp.com/crud v0.0.22
-	webtyp.com/css v0.4.37
+	webtyp.com/css v0.4.38
 	webtyp.com/ddl v0.0.59
-	webtyp.com/dom v0.13.34
+	webtyp.com/dom v0.13.35
 	webtyp.com/events v0.1.15
 	webtyp.com/fetch v0.1.34
 	webtyp.com/fmt v1.0.5
-	webtyp.com/html v0.0.35
+	webtyp.com/html v0.0.36
 	webtyp.com/input v0.2.5
 	webtyp.com/json v0.5.40
 	webtyp.com/lang v0.1.24
@@ -20,14 +20,16 @@ require (
 	webtyp.com/orm v0.12.45
 	webtyp.com/router v0.5.11
 	webtyp.com/storage v0.2.8
-	webtyp.com/svg v0.3.43
-	webtyp.com/time v0.6.7
+	webtyp.com/svg v0.3.45
+	webtyp.com/time v0.6.8
 	webtyp.com/unixid v0.3.1
 	webtyp.com/view v0.6.100
-	webtyp.com/widget v0.6.58
+	webtyp.com/widget v0.6.59
+	webtyp.com/widgetstyle v0.0.2
 )
 
 require (
+	webtyp.com/buildassets v0.0.1 // indirect
 	webtyp.com/calendar v0.1.0 // indirect
 	webtyp.com/color v0.1.2 // indirect
 	webtyp.com/country v0.0.2 // indirect
@@ -37,6 +39,6 @@ require (
 	webtyp.com/files v0.0.4 // indirect
 	webtyp.com/filetype v0.1.1 // indirect
 	webtyp.com/font v0.0.5 // indirect
-	webtyp.com/icons v0.0.42 // indirect
+	webtyp.com/icons v0.0.47 // indirect
 	webtyp.com/securityevent v0.0.2 // indirect
 )
