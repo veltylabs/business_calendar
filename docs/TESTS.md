@@ -27,9 +27,7 @@
 | [TestMovingHolidayFlipsBothDays](../tests/holidays_test.go) | |
 | [TestDuplicateHolidayOnSameDateIsRejected](../tests/holidays_test.go) | |
 | [TestRemoveHoliday_NotFound](../tests/holidays_test.go) | |
-| [TestMigrate_UpToDate_OnlyEnsuresTables](../tests/migrate_test.go) | |
-| [TestMigrate_NewField_AddsOnlyThatColumn](../tests/migrate_test.go) | |
-| [TestMigrate_IntrospectionFails_ReturnsErrorAndStops](../tests/migrate_test.go) | |
+| [TestMigrate_CreatesTablesInForeignKeyOrder](../tests/migrate_test.go) | Migrate crea las tablas de este repo en orden de clave foránea |
 | [TestScreenSaveAndDelete](../tests/screen_save_test.go) | |
 | [TestSeed_Load](../tests/seed_test.go) | |
 | [TestWeekdayLimits_RegularHours](../tests/weekday_bounds_test.go) | |
