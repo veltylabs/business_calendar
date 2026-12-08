@@ -5,7 +5,7 @@ go 1.27.4
 replace github.com/veltylabs/business_calendar => ..
 
 require (
-	github.com/veltylabs/business_calendar v0.5.111
+	github.com/veltylabs/business_calendar v0.5.112
 	webtyp.com/apptest v0.0.13
 	webtyp.com/components v0.8.95
 	webtyp.com/lang v0.1.25
@@ -63,7 +63,7 @@ require (
 	webtyp.com/orm v0.12.45 // indirect
 	webtyp.com/postgres v0.4.48 // indirect
 	webtyp.com/pwa v0.2.24 // indirect
-	webtyp.com/router v0.5.20 // indirect
+	webtyp.com/router v0.5.22 // indirect
 	webtyp.com/screenshot v0.0.2 // indirect
 	webtyp.com/securityevent v0.0.2 // indirect
 	webtyp.com/sitec v0.2.125 // indirect
