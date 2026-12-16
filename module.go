@@ -30,7 +30,6 @@ func New(db *orm.DB, deps Deps) (*Module, error) {
 	}
 	m := &Module{db: db, ids: deps.IDs, pub: deps.Publisher, holidays: deps.Holidays}
 	m.store = orm.GlobalStore(db, m.ids)
-	m.startAutoSync()
 	return m, nil
 }
 

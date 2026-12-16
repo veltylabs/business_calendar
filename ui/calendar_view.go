@@ -139,7 +139,7 @@ func (v *CalendarView) Badge() *countbadge.CountBadge {
 	if v.badge == nil {
 		v.badgeCount = NewString("")
 		v.badgeVis = NewBool(false)
-		v.badge = &countbadge.CountBadge{Count: v.badgeCount, Visible: v.badgeVis, Danger: true}
+		v.badge = &countbadge.CountBadge{Count: v.badgeCount, Visible: v.badgeVis, Level: countbadge.Fixed(countbadge.Error)}
 		v.refreshBadge()
 	}
 	return v.badge

@@ -1,5 +1,3 @@
-//go:build !wasm
-
 package stories
 
 import (
@@ -40,8 +38,8 @@ var LiveHoursUpdatePropagatesToOccupancy = apptest.Story[Given]{
 
 		// Sesión 1 recorta la apertura del lunes a 10:00 → Sesión 2 recibe alerta en vivo sin perder el turno.
 		UpdateDay(admin, int(time.Monday), "10:00", "18:30")
-		clsDangerBadge := countbadge.NameCountBadge.Class(countbadge.PartDanger)
-		viewer.Find(clsDangerBadge).ExpectState(widget.Open)
+		clsErrorBadge := countbadge.NameCountBadge.Class(countbadge.PartError)
+		viewer.Find(clsErrorBadge).ExpectState(widget.Open)
 		g.BackToRoomAlerts(viewer)
 		viewer.ExpectPageText(lang.Translate("Outside opening hours").String())
 		viewer.ExpectPageText("Dra. Ana Rojas")

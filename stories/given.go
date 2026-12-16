@@ -1,5 +1,3 @@
-//go:build !wasm
-
 // Package stories trae las historias de usuario del calendario del establecimiento y lo que otros dominios necesitan
 // de él, hecho por sus propias pantallas. Corre con webtyp.com/apptest.
 package stories

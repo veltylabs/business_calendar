@@ -18,12 +18,12 @@ const (
 
 const (
 	TabHoursID       = "hours"
-	TabHoursLabel    = "Horario de atención"
+	TabHoursLabel    = "Opening hours"
 	TabHolidaysID    = "holidays"
-	TabHolidaysLabel = "Feriados y cierres"
+	TabHolidaysLabel = "Holidays and closures"
 	TabClosuresID    = "closures"
 
-	iconHours = ID + "_hours"
+	IconHours = ID + "_hours"
 )
 
 const (
@@ -44,7 +44,7 @@ func Screens(d view.BrowserDeps) []view.Screen {
 			{
 				ID:          HoursID,
 				Label:       TabHoursLabel,
-				Icon:        iconHours,
+				Icon:        IconHours,
 				Permission:  model.ResourceOf(&businesscalendar.BusinessHoursModel),
 				PrimaryCard: NewHoursView(d.Caller, d.Notices),
 				Help:        descHours,

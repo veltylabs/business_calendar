@@ -5,4 +5,4 @@ package ui
 const ID = "business_calendar"
 
 // Label is the nav item's display text.
-const Label = "Calendario"
+const Label = "Calendar"

@@ -4,7 +4,6 @@ package businesscalendar
 
 import (
 	"webtyp.com/model"
-	"webtyp.com/orm"
 	"webtyp.com/crud"
 	"webtyp.com/time"
 )
@@ -81,23 +80,6 @@ var BusinessHours_ = struct {
 	UpdatedAt: "updated_at",
 }
 
-func ReadOneBusinessHours(qb *orm.QB, model *BusinessHours) (*BusinessHours, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllBusinessHours(qb *orm.QB) (BusinessHoursList, error) {
-	var results BusinessHoursList
-	err := qb.ReadAll(
-		func() model.Model { return &BusinessHours{} },
-		func(m model.Model) { results = append(results, m.(*BusinessHours)) },
-	)
-	return results, err
-}
-
 type Holiday struct {
 	Id string
 	SpecificDate int64
@@ -160,23 +142,6 @@ var Holiday_ = struct {
 	UpdatedAt: "updated_at",
 }
 
-func ReadOneHoliday(qb *orm.QB, model *Holiday) (*Holiday, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllHoliday(qb *orm.QB) (HolidayList, error) {
-	var results HolidayList
-	err := qb.ReadAll(
-		func() model.Model { return &Holiday{} },
-		func(m model.Model) { results = append(results, m.(*Holiday)) },
-	)
-	return results, err
-}
-
 type Closure struct {
 	Id string
 	SpecificDate int64
@@ -232,23 +197,6 @@ var Closure_ = struct {
 	SpecificDate: "specific_date",
 	Reason: "reason",
 	UpdatedAt: "updated_at",
-}
-
-func ReadOneClosure(qb *orm.QB, model *Closure) (*Closure, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllClosure(qb *orm.QB) (ClosureList, error) {
-	var results ClosureList
-	err := qb.ReadAll(
-		func() model.Model { return &Closure{} },
-		func(m model.Model) { results = append(results, m.(*Closure)) },
-	)
-	return results, err
 }
 
 type DayStatus struct {
@@ -409,23 +357,6 @@ var HolidaySyncConfig_ = struct {
 	SyncMonths: "sync_months",
 	LastSyncAt: "last_sync_at",
 	UpdatedAt: "updated_at",
-}
-
-func ReadOneHolidaySyncConfig(qb *orm.QB, model *HolidaySyncConfig) (*HolidaySyncConfig, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllHolidaySyncConfig(qb *orm.QB) (HolidaySyncConfigList, error) {
-	var results HolidaySyncConfigList
-	err := qb.ReadAll(
-		func() model.Model { return &HolidaySyncConfig{} },
-		func(m model.Model) { results = append(results, m.(*HolidaySyncConfig)) },
-	)
-	return results, err
 }
 
 type HolidaySyncAdvice struct {
