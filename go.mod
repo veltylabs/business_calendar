@@ -4,7 +4,7 @@ go 1.27.4
 
 require (
 	webtyp.com/components v0.8.99
-	webtyp.com/crud v0.0.47
+	webtyp.com/crud v0.0.48
 	webtyp.com/css v0.4.42
 	webtyp.com/ddl v0.0.64
 	webtyp.com/dom v0.13.41
@@ -37,7 +37,7 @@ require (
 	webtyp.com/color v0.1.18 // indirect
 	webtyp.com/context v0.0.23 // indirect
 	webtyp.com/country v0.0.2 // indirect
-	webtyp.com/definitioncheck v0.0.16 // indirect
+	webtyp.com/definitioncheck v0.0.17 // indirect
 	webtyp.com/document v0.0.5 // indirect
 	webtyp.com/erd v0.0.65 // indirect
 	webtyp.com/escape v0.1.0 // indirect
@@ -54,6 +54,6 @@ require (
 	webtyp.com/media v0.0.51 // indirect
 	webtyp.com/preferences v0.0.27 // indirect
 	webtyp.com/print v0.0.4 // indirect
-	webtyp.com/rpc v0.2.58 // indirect
+	webtyp.com/rpc v0.2.59 // indirect
 	webtyp.com/securityevent v0.0.10 // indirect
 )
