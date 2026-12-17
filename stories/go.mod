@@ -35,7 +35,7 @@ require (
 	webtyp.com/ddl v0.0.64 // indirect
 	webtyp.com/definitioncheck v0.0.17 // indirect
 	webtyp.com/deploy v0.2.120 // indirect
-	webtyp.com/devbrowser v0.6.47 // indirect
+	webtyp.com/devbrowser v0.6.48 // indirect
 	webtyp.com/device v0.1.3 // indirect
 	webtyp.com/document v0.0.5 // indirect
 	webtyp.com/dom v0.13.41 // indirect
@@ -56,7 +56,7 @@ require (
 	webtyp.com/js v0.1.12 // indirect
 	webtyp.com/json v0.5.40 // indirect
 	webtyp.com/keyring v0.2.11 // indirect
-	webtyp.com/mcp v0.3.45 // indirect
+	webtyp.com/mcp v0.3.54 // indirect
 	webtyp.com/minify/v2 v2.25.1 // indirect
 	webtyp.com/model v0.2.35 // indirect
 	webtyp.com/modfind v0.0.11 // indirect
