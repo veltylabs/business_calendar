@@ -123,10 +123,16 @@ func (v *HoursView) reload() {
 			view.NotifySave(v.notifier, err)
 			return
 		}
-		v.rows = make([]businesscalendar.BusinessHours, 0, len(*list))
+		rows := make([]businesscalendar.BusinessHours, 0, len(*list))
 		for _, r := range *list {
-			v.rows = append(v.rows, *r)
+			rows = append(rows, *r)
 		}
+		// Cada guardado recarga dos veces (su respuesta y el aviso de cambio): con las mismas filas la grilla se
+		// queda como está, porque rehacerla cierra el menú de la franja que el usuario acaba de tocar.
+		if sameRows(rows, v.rows) {
+			return
+		}
+		v.rows = rows
 		if v.gridNodes != nil {
 			v.gridNodes.Set([]*Element{v.buildGrid()})
 		}
@@ -338,6 +344,19 @@ func (v *HoursView) renderEditForm() {
 		html.Div().Set(clsHoursActs.AsAttr()).Child(saveBtn, delBtn, cancelBtn),
 	)
 	v.editNodes.Set([]*Element{form})
+}
+
+// sameRows dice si a y b traen los mismos horarios, en el mismo orden.
+func sameRows(a, b []businesscalendar.BusinessHours) bool {
+	if len(a) != len(b) {
+		return false
+	}
+	for i := range a {
+		if a[i] != b[i] {
+			return false
+		}
+	}
+	return true
 }
 
 func parseHHMM(s string) (int, bool) {
