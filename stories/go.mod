@@ -63,12 +63,12 @@ require (
 	webtyp.com/msgtype v0.1.2 // indirect
 	webtyp.com/orm v0.12.71 // indirect
 	webtyp.com/postgres v0.4.48 // indirect
-	webtyp.com/pwa v0.2.59 // indirect
+	webtyp.com/pwa v0.2.61 // indirect
 	webtyp.com/router v0.5.25 // indirect
 	webtyp.com/schedule v0.0.2 // indirect
 	webtyp.com/screenshot v0.0.2 // indirect
 	webtyp.com/securityevent v0.0.10 // indirect
-	webtyp.com/sitec v0.2.136 // indirect
+	webtyp.com/sitec v0.2.139 // indirect
 	webtyp.com/storage v0.2.9 // indirect
 	webtyp.com/svg v0.3.46 // indirect
 	webtyp.com/time v0.6.8 // indirect
