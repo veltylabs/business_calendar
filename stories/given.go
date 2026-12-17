@@ -19,7 +19,7 @@ type Given struct {
 	AddSpecialty       func(admin *apptest.Session, prefix, name string)
 	AddService         func(admin *apptest.Session, sku, name, price string)
 	AddProfessional    func(admin *apptest.Session, rut, name, specialty string)
-	EnableForStaff     func(admin *apptest.Session, durationMin string)
+	EnableForStaff     func(admin *apptest.Session, service, durationMin string)
 	EnableStaffDay     func(admin *apptest.Session, weekday int)
 	OpenBookingToSlots func(admin *apptest.Session, specialty, service, professional string)
 	PickCalendarDate   func(admin *apptest.Session, dateYYYYMMDD string)

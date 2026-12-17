@@ -28,7 +28,7 @@ var ScheduleLimitsSlotsAndHolidayOffersNone = apptest.Story[Given]{
 		g.AddSpecialty(admin, "md", "Medicina general")
 		g.AddService(admin, "MD001", "Consulta médica", "25000")
 		g.AddProfessional(admin, "12345678-5", "Dra. Ana Rojas", "Medicina general")
-		g.EnableForStaff(admin, "60")
+		g.EnableForStaff(admin, "Consulta médica", "60")
 		g.EnableStaffDay(admin, int(time.Monday))
 		g.EnableStaffDay(admin, int(time.Tuesday))
 		AddHoliday(admin, nextTue, "Feriado prueba")
