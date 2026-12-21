@@ -23,7 +23,7 @@ require (
 	webtyp.com/schedule v0.0.4
 	webtyp.com/storage v0.2.16
 	webtyp.com/svg v0.3.56
-	webtyp.com/time v0.6.8
+	webtyp.com/time v0.6.9
 	webtyp.com/unixid v0.3.7
 	webtyp.com/view v0.6.136
 	webtyp.com/widget v0.6.61
@@ -37,6 +37,7 @@ require (
 	webtyp.com/buildassets v0.0.1 // indirect
 	webtyp.com/calendar v0.1.1 // indirect
 	webtyp.com/color v0.1.20 // indirect
+	webtyp.com/context v0.0.23 // indirect
 	webtyp.com/country v0.0.6 // indirect
 	webtyp.com/crypto v0.0.34 // indirect
 	webtyp.com/definitioncheck v0.0.18 // indirect
@@ -51,10 +52,11 @@ require (
 	webtyp.com/gamepad v0.0.4 // indirect
 	webtyp.com/icons v0.0.62 // indirect
 	webtyp.com/image v0.1.30 // indirect
+	webtyp.com/js v0.1.14 // indirect
 	webtyp.com/jsvalue v0.1.6 // indirect
 	webtyp.com/media v0.0.54 // indirect
 	webtyp.com/preferences v0.0.35 // indirect
-	webtyp.com/print v0.0.6 // indirect
+	webtyp.com/print v0.0.7 // indirect
 	webtyp.com/rpc v0.2.63 // indirect
 	webtyp.com/securityevent v0.0.12 // indirect
 )
