@@ -6,8 +6,8 @@ replace github.com/veltylabs/business_calendar => ..
 
 require (
 	github.com/veltylabs/business_calendar v0.5.125
-	webtyp.com/apptest v0.0.16
-	webtyp.com/components v0.8.103
+	webtyp.com/apptest v0.0.19
+	webtyp.com/components v0.8.105
 	webtyp.com/lang v0.1.25
 	webtyp.com/widget v0.6.61
 )
@@ -22,24 +22,24 @@ require (
 	golang.org/x/sync v0.23.0 // indirect
 	golang.org/x/tools v0.51.0 // indirect
 	webtyp.com/artifacts v0.1.20 // indirect
-	webtyp.com/await v0.1.2 // indirect
+	webtyp.com/await v0.1.3 // indirect
 	webtyp.com/base64 v0.0.6 // indirect
 	webtyp.com/buildassets v0.0.1 // indirect
 	webtyp.com/calendar v0.1.1 // indirect
 	webtyp.com/color v0.1.20 // indirect
 	webtyp.com/context v0.0.23 // indirect
 	webtyp.com/country v0.0.6 // indirect
-	webtyp.com/crud v0.0.55 // indirect
+	webtyp.com/crud v0.0.56 // indirect
 	webtyp.com/css v0.4.44 // indirect
 	webtyp.com/dbus v0.1.1 // indirect
 	webtyp.com/ddl v0.0.68 // indirect
 	webtyp.com/definitioncheck v0.0.18 // indirect
 	webtyp.com/deploy v0.2.120 // indirect
-	webtyp.com/devbrowser v0.6.48 // indirect
-	webtyp.com/device v0.1.4 // indirect
+	webtyp.com/devbrowser v0.6.53 // indirect
+	webtyp.com/device v0.1.5 // indirect
 	webtyp.com/document v0.0.7 // indirect
-	webtyp.com/dom v0.13.47 // indirect
-	webtyp.com/env v0.1.5 // indirect
+	webtyp.com/dom v0.13.48 // indirect
+	webtyp.com/env v0.1.8 // indirect
 	webtyp.com/escape v0.1.0 // indirect
 	webtyp.com/events v0.1.23 // indirect
 	webtyp.com/fetch v0.1.34 // indirect
@@ -50,30 +50,30 @@ require (
 	webtyp.com/font v0.0.8 // indirect
 	webtyp.com/goesm v0.1.3 // indirect
 	webtyp.com/html v0.0.42 // indirect
-	webtyp.com/icons v0.0.62 // indirect
-	webtyp.com/image v0.1.30 // indirect
+	webtyp.com/icons v0.0.64 // indirect
+	webtyp.com/image v0.1.38 // indirect
 	webtyp.com/input v0.2.20 // indirect
-	webtyp.com/js v0.1.13 // indirect
+	webtyp.com/js v0.1.14 // indirect
 	webtyp.com/json v0.5.40 // indirect
-	webtyp.com/keyring v0.2.11 // indirect
-	webtyp.com/mcp v0.3.54 // indirect
+	webtyp.com/keyring v0.2.13 // indirect
+	webtyp.com/mcp v0.3.58 // indirect
 	webtyp.com/minify/v2 v2.25.1 // indirect
 	webtyp.com/model v0.2.37 // indirect
 	webtyp.com/modfind v0.0.11 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
-	webtyp.com/orm v0.12.78 // indirect
-	webtyp.com/postgres v0.4.57 // indirect
-	webtyp.com/pwa v0.2.61 // indirect
-	webtyp.com/router v0.5.28 // indirect
+	webtyp.com/orm v0.12.79 // indirect
+	webtyp.com/postgres v0.4.59 // indirect
+	webtyp.com/preferences v0.0.36 // indirect
+	webtyp.com/pwa v0.2.69 // indirect
+	webtyp.com/router v0.5.29 // indirect
 	webtyp.com/schedule v0.0.4 // indirect
 	webtyp.com/screenshot v0.0.2 // indirect
-	webtyp.com/securityevent v0.0.12 // indirect
-	webtyp.com/sitec v0.2.139 // indirect
+	webtyp.com/securityevent v0.0.13 // indirect
+	webtyp.com/sitec v0.2.152 // indirect
 	webtyp.com/storage v0.2.16 // indirect
 	webtyp.com/svg v0.3.56 // indirect
-	webtyp.com/time v0.6.8 // indirect
+	webtyp.com/time v0.6.9 // indirect
 	webtyp.com/tinygo v1.0.2 // indirect
-	webtyp.com/unixid v0.3.7 // indirect
+	webtyp.com/unixid v0.3.8 // indirect
 	webtyp.com/view v0.6.136 // indirect
-	webtyp.com/webauthn v0.1.35 // indirect
 )
