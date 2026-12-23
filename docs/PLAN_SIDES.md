@@ -41,8 +41,8 @@ Regla: skill `project-layout` («Sides: by folder and imports, never by tags»).
 
 ### Etapa 2 — Mover `ui/svg.go` y `ui/css.go` a `ui/buildassets/`
 1. En `ui/browser.go`: renombrar `iconHours` a `IconHours` (en su declaración y en `Icon: IconHours`).
-2. Crear `ui/buildassets/svg.go` (`package buildassets`) importando `"github.com/veltylabs/business_calendar/ui"`, `"webtyp.com/svg"`, `"webtyp.com/svg/sprite"`, con la función de paquete `func IconSvg() *sprite.Sprite` usando `ui.ID` y `ui.IconHours`.
-3. Crear `ui/buildassets/css.go` (`package buildassets`) importando `"github.com/veltylabs/business_calendar/ui"`, `"webtyp.com/css"`, `"webtyp.com/widgetstyle"`, con `hoursCSS()`, `calendarCSS()` usando `widgetstyle.For(&ui.HoursView{})` / `widgetstyle.For(&ui.CalendarView{})` y `ui.Part*`, y `func RenderCSS() *css.Stylesheet { return css.NewStylesheet(hoursCSS(), calendarCSS()) }`.
+2. Crear `ui/buildassets/svg.go` (`package buildassets`) importando `"webtyp.com/business_calendar/ui"`, `"webtyp.com/svg"`, `"webtyp.com/svg/sprite"`, con la función de paquete `func IconSvg() *sprite.Sprite` usando `ui.ID` y `ui.IconHours`.
+3. Crear `ui/buildassets/css.go` (`package buildassets`) importando `"webtyp.com/business_calendar/ui"`, `"webtyp.com/css"`, `"webtyp.com/widgetstyle"`, con `hoursCSS()`, `calendarCSS()` usando `widgetstyle.For(&ui.HoursView{})` / `widgetstyle.For(&ui.CalendarView{})` y `ui.Part*`, y `func RenderCSS() *css.Stylesheet { return css.NewStylesheet(hoursCSS(), calendarCSS()) }`.
 4. Borrar `ui/svg.go` y `ui/css.go`.
 
 ## Verificación

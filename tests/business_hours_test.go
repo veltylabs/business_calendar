@@ -3,7 +3,7 @@ package tests
 import (
 	"testing"
 
-	businesscalendar "github.com/veltylabs/business_calendar"
+	businesscalendar "webtyp.com/business_calendar"
 )
 
 // TestAdminDefinesWeeklyBusinessHours — CU-01. The administrator defines the

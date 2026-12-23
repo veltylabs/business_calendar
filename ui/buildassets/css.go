@@ -1,7 +1,7 @@
 package buildassets
 
 import (
-	"github.com/veltylabs/business_calendar/ui"
+	"webtyp.com/business_calendar/ui"
 	"webtyp.com/css"
 	"webtyp.com/widgetstyle"
 )

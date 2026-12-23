@@ -4,7 +4,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/veltylabs/business_calendar"
+	"webtyp.com/business_calendar"
 	"webtyp.com/time"
 )
 

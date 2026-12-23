@@ -1,7 +1,7 @@
 package tests
 
 import (
-	businesscalendar "github.com/veltylabs/business_calendar"
+	businesscalendar "webtyp.com/business_calendar"
 	"testing"
 )
 

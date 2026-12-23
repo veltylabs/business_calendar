@@ -3,12 +3,11 @@
 package stories
 
 import (
-	"strconv"
 	"time"
 
-	"github.com/veltylabs/business_calendar/ui"
+	"webtyp.com/business_calendar/ui"
 	"webtyp.com/apptest"
-	"webtyp.com/components/weekgrid"
+	"webtyp.com/components/drive/weekgrid"
 	"webtyp.com/components/yeargrid"
 )
 
@@ -42,11 +41,10 @@ var All = apptest.Stories[Given]{
 // Ejemplo: stories.OpenDay(admin, 1, "08:00", "18:00")
 func OpenDay(admin *apptest.Session, day int, opens, closes string) {
 	admin.OpenScreen(ui.HoursID)
-	colIdx := (day + 6) % 7 // orden Lun(0)..Sáb(5)..Dom(6)
-	x := (float64(colIdx) + 0.5) / 7.0
-	admin.Find(weekgrid.ClsCanvas).DragThrough(apptest.Point{X: x, Y: 0.15}, apptest.Point{X: x, Y: 0.45})
-	admin.Find(weekgrid.ClsBand).WithAttr("data-day", strconv.Itoa(day)).Click()
-	admin.FindButton(weekgrid.ButtonEdit).Click()
+	week := weekgrid.Drive(admin)
+	week.Draw(day, 0.15, 0.45)
+	week.Open(day)
+	week.Edit()
 	admin.FillField(ui.FieldHoursOpen, opens)
 	admin.FillField(ui.FieldHoursClose, closes)
 	admin.FindButton(ui.ButtonHoursSave).Click()
@@ -56,8 +54,9 @@ func OpenDay(admin *apptest.Session, day int, opens, closes string) {
 // UpdateDay edita el horario de un día ya abierto en «Horario» (weekgrid) cambiando apertura y cierre («HH:MM»).
 func UpdateDay(admin *apptest.Session, day int, opens, closes string) {
 	admin.OpenScreen(ui.HoursID)
-	admin.Find(weekgrid.ClsBand).WithAttr("data-day", strconv.Itoa(day)).Click()
-	admin.FindButton(weekgrid.ButtonEdit).Click()
+	week := weekgrid.Drive(admin)
+	week.Open(day)
+	week.Edit()
 	admin.FillField(ui.FieldHoursOpen, opens)
 	admin.FillField(ui.FieldHoursClose, closes)
 	admin.FindButton(ui.ButtonHoursSave).Click()

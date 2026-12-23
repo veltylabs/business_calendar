@@ -3,7 +3,7 @@
 // nunca entran al bundle del navegador (0 bytes en cliente; D9).
 package holidays
 
-import businesscalendar "github.com/veltylabs/business_calendar"
+import businesscalendar "webtyp.com/business_calendar"
 
 type chileSource struct {
 	inner businesscalendar.HolidaySource

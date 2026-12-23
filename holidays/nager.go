@@ -1,7 +1,7 @@
 package holidays
 
 import (
-	businesscalendar "github.com/veltylabs/business_calendar"
+	businesscalendar "webtyp.com/business_calendar"
 	"webtyp.com/fetch"
 	"webtyp.com/fmt"
 	"webtyp.com/json"

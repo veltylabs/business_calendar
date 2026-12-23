@@ -1,9 +1,9 @@
 package seed
 
 import (
-	businesscalendar "github.com/veltylabs/business_calendar"
-	"github.com/veltylabs/business_calendar/migrate"
-	"github.com/veltylabs/business_calendar/ui"
+	businesscalendar "webtyp.com/business_calendar"
+	"webtyp.com/business_calendar/migrate"
+	"webtyp.com/business_calendar/ui"
 	"webtyp.com/crud"
 	"webtyp.com/ddl"
 	"webtyp.com/orm"

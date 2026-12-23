@@ -7,7 +7,7 @@ import (
 
 	"webtyp.com/model"
 
-	"github.com/veltylabs/business_calendar/ui"
+	"webtyp.com/business_calendar/ui"
 )
 
 type mockCaller struct {

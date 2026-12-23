@@ -5,7 +5,7 @@ package tests
 import (
 	"testing"
 
-	"github.com/veltylabs/business_calendar/seed"
+	"webtyp.com/business_calendar/seed"
 	"webtyp.com/layout/app/demotest"
 )
 

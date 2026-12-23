@@ -1,13 +1,14 @@
-module github.com/veltylabs/business_calendar/stories
+module webtyp.com/business_calendar/stories
 
 go 1.27.4
 
-replace github.com/veltylabs/business_calendar => ..
+replace webtyp.com/business_calendar => ..
 
 require (
-	github.com/veltylabs/business_calendar v0.5.126
-	webtyp.com/apptest v0.0.24
-	webtyp.com/components v0.8.105
+	webtyp.com/apptest v0.0.27
+	webtyp.com/business_calendar v0.6.0
+	webtyp.com/components v0.8.108
+	webtyp.com/components/drive v0.0.0-00010101000000-000000000000
 	webtyp.com/lang v0.1.25
 	webtyp.com/widget v0.6.61
 )
@@ -29,11 +30,11 @@ require (
 	webtyp.com/color v0.1.20 // indirect
 	webtyp.com/context v0.0.23 // indirect
 	webtyp.com/country v0.0.6 // indirect
-	webtyp.com/crud v0.0.56 // indirect
+	webtyp.com/crud v0.0.57 // indirect
 	webtyp.com/css v0.4.44 // indirect
 	webtyp.com/dbus v0.1.1 // indirect
 	webtyp.com/ddl v0.0.68 // indirect
-	webtyp.com/definitioncheck v0.0.18 // indirect
+	webtyp.com/definitioncheck v0.0.19 // indirect
 	webtyp.com/deploy v0.2.120 // indirect
 	webtyp.com/devbrowser v0.6.54 // indirect
 	webtyp.com/device v0.1.6 // indirect
@@ -50,7 +51,7 @@ require (
 	webtyp.com/font v0.0.8 // indirect
 	webtyp.com/goesm v0.1.3 // indirect
 	webtyp.com/html v0.0.42 // indirect
-	webtyp.com/icons v0.0.64 // indirect
+	webtyp.com/icons v0.0.66 // indirect
 	webtyp.com/image v0.1.38 // indirect
 	webtyp.com/input v0.2.20 // indirect
 	webtyp.com/js v0.1.14 // indirect
@@ -61,19 +62,23 @@ require (
 	webtyp.com/model v0.2.37 // indirect
 	webtyp.com/modfind v0.0.11 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
-	webtyp.com/orm v0.12.79 // indirect
+	webtyp.com/orm v0.12.80 // indirect
 	webtyp.com/postgres v0.4.60 // indirect
-	webtyp.com/preferences v0.0.36 // indirect
-	webtyp.com/pwa v0.2.70 // indirect
+	webtyp.com/preferences v0.0.37 // indirect
+	webtyp.com/pwa v0.2.72 // indirect
 	webtyp.com/router v0.5.29 // indirect
 	webtyp.com/schedule v0.0.4 // indirect
 	webtyp.com/screenshot v0.0.2 // indirect
 	webtyp.com/securityevent v0.0.13 // indirect
-	webtyp.com/sitec v0.2.156 // indirect
+	webtyp.com/sitec v0.2.158 // indirect
 	webtyp.com/storage v0.2.16 // indirect
 	webtyp.com/svg v0.3.56 // indirect
 	webtyp.com/time v0.6.9 // indirect
 	webtyp.com/tinygo v1.0.2 // indirect
 	webtyp.com/unixid v0.3.8 // indirect
-	webtyp.com/view v0.6.136 // indirect
+	webtyp.com/view v0.6.138 // indirect
 )
+
+replace webtyp.com/components/drive => ../../components/drive
+
+replace webtyp.com/components => ../../components

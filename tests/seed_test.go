@@ -7,8 +7,8 @@ import (
 	"webtyp.com/orm"
 	"webtyp.com/storage/mem"
 
-	businesscalendar "github.com/veltylabs/business_calendar"
-	"github.com/veltylabs/business_calendar/seed"
+	businesscalendar "webtyp.com/business_calendar"
+	"webtyp.com/business_calendar/seed"
 )
 
 func TestSeed_Load(t *testing.T) {

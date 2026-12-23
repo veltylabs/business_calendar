@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	businesscalendar "github.com/veltylabs/business_calendar"
+	businesscalendar "webtyp.com/business_calendar"
 	"webtyp.com/orm"
 	"webtyp.com/storage/mem"
 )

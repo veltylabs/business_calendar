@@ -6,8 +6,8 @@ import (
 	"webtyp.com/ddl"
 	"webtyp.com/model"
 
-	businesscalendar "github.com/veltylabs/business_calendar"
-	"github.com/veltylabs/business_calendar/migrate"
+	businesscalendar "webtyp.com/business_calendar"
+	"webtyp.com/business_calendar/migrate"
 )
 
 // migrationModels son las tablas de este repo en orden de clave foránea: el orden en que Migrate las crea.
