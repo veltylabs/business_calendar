@@ -3,7 +3,7 @@ module webtyp.com/business_calendar
 go 1.27.4
 
 require (
-	webtyp.com/components v0.8.110
+	webtyp.com/components v0.8.111
 	webtyp.com/crud v0.0.65
 	webtyp.com/css v0.4.51
 	webtyp.com/ddl v0.0.69
@@ -15,7 +15,7 @@ require (
 	webtyp.com/input v0.2.24
 	webtyp.com/json v0.5.40
 	webtyp.com/lang v0.1.30
-	webtyp.com/layout v0.3.213
+	webtyp.com/layout v0.3.215
 	webtyp.com/model v0.2.39
 	webtyp.com/msgtype v0.1.2
 	webtyp.com/orm v0.12.87
@@ -40,15 +40,15 @@ require (
 	webtyp.com/context v0.0.23 // indirect
 	webtyp.com/country v0.0.10 // indirect
 	webtyp.com/crypto v0.0.34 // indirect
-	webtyp.com/definitioncheck v0.0.20 // indirect
+	webtyp.com/definitioncheck v0.0.21 // indirect
 	webtyp.com/document v0.0.7 // indirect
-	webtyp.com/erd v0.0.97 // indirect
+	webtyp.com/erd v0.0.98 // indirect
 	webtyp.com/escape v0.1.0 // indirect
 	webtyp.com/filepath v0.1.3 // indirect
 	webtyp.com/files v0.0.4 // indirect
 	webtyp.com/filetype v0.1.5 // indirect
 	webtyp.com/font v0.0.8 // indirect
-	webtyp.com/form v0.4.105 // indirect
+	webtyp.com/form v0.4.106 // indirect
 	webtyp.com/gamepad v0.0.6 // indirect
 	webtyp.com/icons v0.0.68 // indirect
 	webtyp.com/image v0.1.40 // indirect
