@@ -7,14 +7,15 @@ import (
 )
 
 var BusinessHoursModel = model.Definition{
-	Name: "business_hours",
-	Allow: model.Create | model.Read | model.Update | model.Delete,
-	Rules: model.Rules{Create: model.AddMyBusinessRule, Read: model.HaveNoBusinessRule, Update: model.AddMyBusinessRule, Delete: model.AddMyBusinessRule},
+	Name:       "business_hours",
+	PublicKind: model.PublicHours,
+	Allow:      model.Create | model.Read | model.Update | model.Delete,
+	Rules:      model.Rules{Create: model.AddMyBusinessRule, Read: model.HaveNoBusinessRule, Update: model.AddMyBusinessRule, Delete: model.AddMyBusinessRule},
 	Fields: model.Fields{
 		{Name: "id", Type: model.Text(), OmitEmpty: true, ServerOnly: true, DB: &model.FieldDB{PK: true}},
-		{Name: "day_of_week", Type: input.Number(), Label: "Day of week"},
-		{Name: "open_min", Type: input.Hour(), Label: "Opens at", OmitEmpty: true},
-		{Name: "close_min", Type: input.Hour(), Label: "Closes at", OmitEmpty: true},
+		{Name: "day_of_week", Type: input.Number(), Label: "Day of week", PublicRole: model.PublicSchedule},
+		{Name: "open_min", Type: input.Hour(), Label: "Opens at", OmitEmpty: true, PublicRole: model.PublicSchedule},
+		{Name: "close_min", Type: input.Hour(), Label: "Closes at", OmitEmpty: true, PublicRole: model.PublicSchedule},
 		{Name: "is_open", Type: input.Checkbox(), Label: "Open"},
 		{Name: "notes", Type: input.Textarea(), Label: "Notes"},
 		{Name: "updated_at", Type: model.NanoTime(), NotNull: true, ServerOnly: true},
@@ -22,13 +23,14 @@ var BusinessHoursModel = model.Definition{
 }
 
 var HolidayModel = model.Definition{
-	Name: "holiday",
-	Allow: model.Create | model.Read | model.Delete,
-	Rules: model.Rules{Create: model.AddMyBusinessRule, Read: model.HaveNoBusinessRule, Delete: model.AddMyBusinessRule},
+	Name:       "holiday",
+	PublicKind: model.PublicHoliday,
+	Allow:      model.Create | model.Read | model.Delete,
+	Rules:      model.Rules{Create: model.AddMyBusinessRule, Read: model.HaveNoBusinessRule, Delete: model.AddMyBusinessRule},
 	Fields: model.Fields{
 		{Name: "id", Type: model.Text(), OmitEmpty: true, ServerOnly: true, DB: &model.FieldDB{PK: true}},
-		{Name: "specific_date", Type: input.Number(), Label: "Date", NotNull: true}, // midnight UTC, seconds
-		{Name: "name", Type: input.Text(), Label: "Name", NotNull: true},
+		{Name: "specific_date", Type: input.Number(), Label: "Date", NotNull: true, PublicRole: model.PublicDate}, // midnight UTC, seconds
+		{Name: "name", Type: input.Text(), Label: "Name", NotNull: true, PublicRole: model.PublicTitle},
 		{Name: "notes", Type: input.Textarea(), Label: "Notes"},
 		{Name: "updated_at", Type: model.NanoTime(), NotNull: true, ServerOnly: true},
 	},
